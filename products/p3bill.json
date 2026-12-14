@@ -1,0 +1,28 @@
+{
+  "product": "p3bill",
+  "pipeline_label": "billing-p3bill",
+  "repo_path": "../cio-datahub-dsc-etl",
+  "repo_schemas_root": "schemas/project_enterprise",
+  "tables": [
+    "ent_cust_bill.bq_data_srvc_ref",
+    "ent_cust_bill.bq_line_item_type_ref",
+    "ent_cust_bill.bq_voice_srvc_ref",
+    "ent_cust_bill.bq_wls_ban_adjmt_sec_sum",
+    "ent_cust_bill.bq_wls_ban_inv_sum",
+    "ent_cust_bill.bq_wls_ban_othr_chrg_sec_sum",
+    "ent_cust_bill.bq_wls_pi_adjmt_sec_sum",
+    "ent_cust_bill.bq_wls_pi_data_srvc_sec_sum",
+    "ent_cust_bill.bq_wls_pi_inv_sum",
+    "ent_cust_bill.bq_wls_pi_othr_chrg_sec_sum",
+    "ent_cust_bill.bq_wls_pi_srv_pkg_feat_inv_sum",
+    "ent_cust_bill.bq_wls_pi_value_add_sec_sum",
+    "ent_cust_bill.bq_wls_pi_voice_srvc_sec_sum",
+    "ent_usage_unrated.bq_wls_subscr_invc_dtl"
+  ],
+  "branch": "feat-p3bill-metadata-descriptions",
+  "descriptions_project": "cio-datahub-ui-np-4f52b9",
+  "ent_project": "cio-datahub-enterprise-pr-183a",
+  "abbr_table": "cio-datahub-work-pr-0be526.datahub_operations.bq_abbr_list",
+  "abbr_column": "abbr_val",
+  "abbr_word_column": "kywrd_desc"
+}
