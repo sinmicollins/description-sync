@@ -16,7 +16,7 @@ Usage (needs Python 3.9+, the bq CLI logged in, and git):
     python sync.py check   --product p3bill
     python sync.py verify  --product p3bill
 
-See README.md for what each step does and what a person (or Claude) must decide in between.
+See README.md for what each step does and what a person must decide in between.
 Standard library only.
 """
 import argparse
@@ -327,9 +327,8 @@ def cmd_flag(a):
     n = [f for f in flags if f["reasons"]]
     print("Wrote", os.path.join(wd, "flags.json"))
     print("%d of %d descriptions flagged" % (len(n), len(flags)))
-    print("NEXT: the script cannot judge context. Read flags.json (README step 3): does each description fit")
-    print("its table and sibling columns, is each abbreviation expanded correctly? Record decisions in")
-    print("work/%s/decisions.json, then run the sheet step." % a.product)
+    print("NEXT: run the sources step (optional), then the sheet step. Flagged columns get the best source")
+    print("description (score 70+); columns with none are marked 'needs a new description' for a person to write.")
 
 
 
