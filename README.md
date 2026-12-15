@@ -38,6 +38,7 @@ Everything is run by hand with the scripts and Google Sheets. An AI model (Claud
 | 3 | optional: your own overrides | Nothing is required here. `sheet` (step 4) already picks the best source (score 70 or more) for every flagged column and leaves the rest as "needs a new description". If you want to override a choice before the sheet is built, save it in `work/c360/p3bill/decisions.json` as `{"dataset.table.column": {"text": "...", "source": "collibra", "score": 100, "note": "..."}}`; the table description key is `dataset.table.(table)`. You can also just fix the row in the sheet. | You |
 | 4 | `python sync.py sheet --product p3bill` | Writes `work/c360/p3bill/p3bill_sheet.tsv` in the BILLE tab layout, and `p3bill_format.gs`, a small script that sets the colours, dropdowns, filter and widths. Paste the TSV into A1 of a new tab, then run the script (below) and send to TDS. | script, then you |
 | 5 | TDS review | They answer in the TDS response / Comments columns. Fix the sheet. Download the tab as TSV. | TDS |
+| 5b | `python sync.py format --product p3bill --input reviewed.tsv` | Formats every **Proposed value** the way it will be applied (prefix, line breaks, "sourced from" layout) and writes only that column to `work/c360/p3bill/p3bill_proposed_values.tsv`. Paste it back over the Proposed value column so the sheet shows the exact final text. | script, then you |
 | 6 | `python sync.py apply --product p3bill --input final.tsv` | Creates branch `feat-p3bill-metadata-descriptions` (from master; `--new-branch` from another branch), updates `schema.json` and appends one block per table to `migration.sh`. Use `--dry-run` first. Refuses text that breaks the rules below. | script |
 | 7 | `python sync.py check --product p3bill` | Decodes every migration block as BigQuery would see it and compares it to `schema.json`; checks the rules, label, line endings and `bash -n`. Must say "no problems". | script |
 | 8 | you: `git diff`, stage, commit, push, PR, deploy | | You |
@@ -94,9 +95,16 @@ Replace `p3bill` with your product name.
 ### Step 5: TDS review
 - **What it does:** TDS answers in the TDS response and Comments columns. You fix the sheet, then download the tab as TSV (File, Download, Tab-separated values).
 
+### Step 5b: `python sync.py format --product <name> --input reviewed.tsv`
+- **Why:** `apply` writes the Proposed value exactly as it is, and refuses text that is not formatted. So the sheet must already hold the final text before you apply, and this step makes sure it does. It matters most after TDS edits and for text you or a model wrote by hand.
+- **What it does:** takes the reviewed tab exported as TSV and formats each Proposed value: starts it with "This table/view/column contains" ("This table holds x" becomes "This table contains x"), puts each item of a numbered list (1, 2, 3 or 1. 2. 3.) and each `EXAMPLES:`, `COMMENTS:`, `ARCHITECTURE CONSIDERATIONS:` or `BUSINESS RELATED INFORMATION:` section on its own line, puts "This table is sourced from ..." on its own line after a blank line, and removes stray spaces. Running it twice changes nothing. It does not change the meaning or the wording, so a terse description is fixed in the sheet itself (see Writing new descriptions), not here.
+- **You should see:** up to eight before and after examples, then "N of M proposed values changed by formatting" and "Wrote work\c360\<name>\<name>_proposed_values.tsv". When N is 0, "Nothing to paste back".
+- **Then you:** open the file in Notepad, select all, copy, click the **Proposed value header cell (row 1)** of the tab and paste. Look at the changed rows, then export the tab as TSV again for `apply`. Line breaks show as spaces in the sheet, so click a cell and look at the formula bar to see them.
+- **If it goes wrong:** if the input has no Dataset, Table, Column or Proposed value columns it stops and says so.
+
 ### Step 6: `python sync.py apply --product <name> --input final.tsv --dry-run`, then the same without `--dry-run`
 - **What it does:** creates the branch from master, edits `schema.json` and appends one block per table to `migration.sh`. `--dry-run` shows what would change and touches nothing.
-- **You should see:** one line per table ("label ..., table description ..., N column descriptions") and "Nothing was staged or committed. Next: python sync.py check ...". If a description breaks the rules you get "NOT APPLIED. Fix these in the sheet and export again:" with a list. Fix the sheet and export again.
+- **You should see:** one line per table ("label ..., table description ..., N column descriptions") and "Nothing was staged or committed. Next: python sync.py check ...". If a description breaks the rules, or is not formatted yet (run step 5b), you get "NOT APPLIED. Fix these in the sheet and export again:" with a list. Fix the sheet and export again.
 
 ### Step 7: `python sync.py check --product <name>`
 - **What it does:** decodes every migration block the way BigQuery would, and compares it to `schema.json`. It also checks the text rules, the label, line endings and shell syntax.
@@ -150,7 +158,7 @@ set "Proposed value origin" to `Written by team` or `AI generated (new draft)`, 
 ## Rules for the text (apply enforces them)
 - Table: starts `This table contains ...`; view: `This view contains ...`; column: `This column contains ...`.
 - `This table is sourced from <staging table>.` goes on its own line with a blank line before it.
-- Line breaks go before each item of a numbered list, before `EXAMPLES`, `COMMENTS:` and similar sections.
+- Line breaks go before each item of a numbered list, before `EXAMPLES:`, `COMMENTS:` and similar sections. `sheet` and `format` add them for you.
 - No "needs TDS review" wording in repo files or descriptions. That belongs only in the sheet.
 - `migration.sh` is **append only**: never edit earlier blocks. Use `CREATE TABLE IF NOT EXISTS`, never `CREATE OR REPLACE TABLE`.
 - Label: `pipeline: <billing-product>` set in `schema.json` and by an `ALTER ... SET OPTIONS (labels=...)` block.

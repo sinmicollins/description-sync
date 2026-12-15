@@ -12,6 +12,7 @@ Usage (needs Python 3.9+, the bq CLI logged in, and git):
     python sync.py flag    --product p3bill
     python sync.py sources --product p3bill
     python sync.py sheet   --product p3bill
+    python sync.py format  --product p3bill --input reviewed.tsv
     python sync.py apply   --product p3bill --input final.tsv
     python sync.py check   --product p3bill
     python sync.py verify  --product p3bill
@@ -198,6 +199,9 @@ def with_prefix(text, kind):
     lead = "This %s contains" % kind
     if text.lower().startswith(lead.lower()):
         return lead + text[len(lead):]
+    m = re.match(r"this\s+(?:table|view|column)\s+(?:holds|stores|provides|captures|lists|shows|records|has|includes)\s+(.+)$", text, re.I | re.S)
+    if m:  # 'This table holds x' -> 'This table contains x'
+        return "%s %s" % (lead, m.group(1).strip())
     m = re.match(r"audit column:\s*(.+)$", text, re.I | re.S)
     if m:  # 'Audit column: Date and time ...' -> 'This column contains the date and time ...'
         rest = m.group(1).strip()
@@ -206,6 +210,55 @@ def with_prefix(text, kind):
     keep_case = first.isupper() or any(c.isdigit() or c == "_" for c in first)
     body = text if keep_case else text[0].lower() + text[1:]
     return "%s %s" % (lead, body)
+
+
+SECTION_MARKERS = re.compile(
+    r"(?<=[.!?])[ \t]+(?=(?:EXAMPLES?|COMMENTS|ARCHITECTURE CONSIDERATIONS|BUSINESS RELATED INFORMATION):)")
+ITEM = re.compile(r"(?:(?<=\s)|^)(\d{1,2})[.)]?(?=\s+[A-Za-z(])")
+
+
+def break_numbered_items(text):
+    """Puts each item of a numbered list (1, 2, 3 or 1. 2. 3.) on its own line. A list is
+    only recognised when the items count up from 1 and each item has some length, so
+    'tier 1 and tier 2 customers' stays on one line."""
+    cands = [(m.start(), m.end(), int(m.group(1))) for m in ITEM.finditer(text)]
+    picked, want = [], 1
+    for st, en, n in cands:
+        if n == want:
+            picked.append((st, en))
+            want += 1
+    if len(picked) < 2:
+        return text
+    for i in range(len(picked) - 1):  # every item except the last needs some text of its own
+        if picked[i + 1][0] - picked[i][1] < 12:
+            return text
+    out, last = [], 0
+    for st, en in picked:
+        out.append(text[last:st].rstrip(" \t"))
+        if out[-1] and not out[-1].endswith(NL):
+            out.append(NL)
+        last = st
+    out.append(text[last:])
+    return "".join(out)
+
+
+def format_description(kind, text):
+    """The one place that decides how a description must look before it is applied.
+    kind: 'column', 'table' or 'view'. Idempotent: formatting formatted text changes nothing."""
+    text = (text or "").replace("\r\n", NL).replace("\r", NL)
+    if not text.strip():
+        return ""
+    text = NL.join(ln.rstrip() for ln in text.split(NL))
+    text = re.sub(r"\n{3,}", NL + NL, text).strip()
+    text = with_prefix(text, kind)
+    if kind in ("table", "view"):
+        text = sourced_layout(text)
+        head, sep, tail = text.partition(NL + NL + "This %s is sourced from" % kind)
+    else:
+        head, sep, tail = text, "", ""
+    head = break_numbered_items(head)
+    head = SECTION_MARKERS.sub(NL, head)
+    return (head + sep + tail).strip()
 
 
 def sourced_layout(text):
@@ -501,23 +554,36 @@ def cmd_sheet(a):
         live_pr = item["live"].get("pr") or {}
         cur_t = live_pr.get("description") or item["repo"]["description"]
         d = decisions.get(key + ".(table)", {})
-        prop_t = d.get("text") or sourced_layout(with_prefix(cur_t, kind_t))
+        f_t = fl.get((t, ""), {})
         srcs = sources.get(key, {}).get("sources", [])
+        t_origin, needs_new, picked = ORIGINS[0], False, False
+        if d.get("text"):
+            base, t_origin = d["text"], origin_of(d.get("source")) or "Written by team"
+        elif f_t.get("reasons"):
+            bc = best_candidate(f_t.get("candidates", []))
+            if bc and (bc["score"] or 0) >= 70:
+                base, t_origin, picked = bc["text"], origin_of(bc["source"]), True
+            else:
+                base, needs_new, t_origin = "", True, ""
+        else:
+            base = cur_t
+        prop_t = format_description(kind_t, base) if base else ""
         added_src = False
-        if srcs and "is sourced from" not in prop_t:
+        if srcs and prop_t and "is sourced from" not in prop_t:
             prop_t = prop_t.rstrip() + NL + NL + sourced_sentence(kind_t, srcs)
             added_src = True
-        ctype = d.get("change_type") or ("No change" if prop_t == cur_t else "Format change")
+        if needs_new:
+            ctype = "Weak in BigQuery (needs a new description)"
+        elif picked:
+            ctype = "Weak in BigQuery"
+        else:
+            ctype = d.get("change_type") or ("No change" if prop_t == cur_t else "Format change")
         note = d.get("note", "")
         if added_src:
             ctype = ctype if ctype not in ("No change", "Format change") else "Layout change to table description"
             note = (note + " " if note else "") + (
                 "The 'is sourced from' sentence lists the staging tables found by following the work views that load this table in cio-datahub-dsc-etl.")
-        if d.get("text"):
-            t_origin = origin_of(d.get("source")) or "Written by team"
-        else:
-            t_origin = ORIGINS[0]
-        t_status = STATUS_TODO if (d.get("text") or added_src or status_for(t_origin)) else ""
+        t_status = STATUS_TODO if (d.get("text") or added_src or needs_new or status_for(t_origin)) else ""
         rows.append([item["dataset"], t, "(table description)", ctype, d.get("source", ""), "", "", cur_t, prop_t,
                      t_origin, t_status, "", "", note, "", ""])
         rows.append(["", "", "(pipeline label)", "Label change to " + cfg["pipeline_label"], "", "", "", "",
@@ -532,20 +598,20 @@ def cmd_sheet(a):
             cands = f.get("candidates", [])
             cur_score = next((x["score"] for x in cands if (x["text"] or "").strip() == (cur or "").strip()), "")
             if d.get("text"):
-                prop, src, score, ct = d["text"], d.get("source", ""), d.get("score", ""), d.get("change_type", "Rewritten")
+                prop, src, score, ct = format_description("column", d["text"]), d.get("source", ""), d.get("score", ""), d.get("change_type", "Rewritten")
                 origin = origin_of(src) or "Written by team"
                 status = STATUS_TODO
             elif f.get("reasons"):
                 b = best_candidate(cands)
                 if b and (b["score"] or 0) >= 70:
-                    prop, src, score, ct = with_prefix(b["text"], "column"), b["source"], b["score"], "Weak in BigQuery"
+                    prop, src, score, ct = format_description("column", b["text"]), b["source"], b["score"], "Weak in BigQuery"
                     origin = origin_of(src)
                     status = status_for(origin)
                 else:
                     prop, src, score, ct = "", "", "", "Weak in BigQuery (needs a new description)"
                     origin, status = "", STATUS_TODO  # a person writes it (pick the origin when you do)
             else:
-                prop, src, score = with_prefix(cur, "column"), "", ""
+                prop, src, score = format_description("column", cur), "", ""
                 ct = "No change" if prop == (cur or "").strip() else "Format change"
                 origin, status = ORIGINS[0], ""
             rows.append(["", "", n, ct, src, cur_score, score, cur, prop, origin, status, "", "", d.get("note", ""), "", ""])
@@ -729,6 +795,8 @@ def cmd_apply(a):
         td_new = td if td and td != repo.get("description") else None
         if td_new:
             errors += validate_text(kw, td_new, "%s.%s table" % (ds, t))
+            if format_description(kw, td_new) != td_new:
+                errors.append("%s.%s table: not formatted (run the format step and paste the result back)" % (ds, t))
         repo_cols = {f["name"]: f.get("description", "") for f in repo["schema"]["fields"]}
         cols = {}
         for (d2, t2, c), txt in final.items():
@@ -741,6 +809,8 @@ def cmd_apply(a):
                 errors.append("%s.%s.%s: Proposed value is empty" % (ds, t, c))
             elif txt != repo_cols[c]:
                 errors += validate_text("column", txt, "%s.%s.%s" % (ds, t, c))
+                if format_description("column", txt) != txt:
+                    errors.append("%s.%s.%s: not formatted (run the format step and paste the result back)" % (ds, t, c))
                 cols[c] = txt
         label_new = label if label != repo.get("labels", {}).get("pipeline") else None
         plan.append((ds, t, kind, sp, td_new, label_new, cols, [f["name"] for f in repo["schema"]["fields"]]))
@@ -772,6 +842,48 @@ def cmd_apply(a):
 
 
 # ----------------------------------------------------------------------------- check (repo self consistency)
+def cmd_format(a):
+    """Applies format_description to the Proposed value column of the reviewed sheet (exported as TSV)
+    and writes the column back as <product>_proposed_values.tsv, to paste into the sheet before apply."""
+    import csv
+    csv.field_size_limit(10 ** 8)
+    wd = work_dir(a.product)
+    with open(a.input, encoding="utf-8", newline="") as fh:
+        rows = list(csv.reader(fh, delimiter="\t"))
+    hdr = rows[0]
+    need = ("Dataset", "Table", "Column", "Proposed value")
+    if any(h not in hdr for h in need):
+        sys.exit("The input must be the sheet tab exported as TSV, with the columns: %s" % ", ".join(need))
+    ix = {h: hdr.index(h) for h in need}
+    out, changed, shown = [["Proposed value"]], 0, 0
+    tb = None
+    for r in rows[1:]:
+        r = r + [""] * (len(hdr) - len(r))
+        tb = r[ix["Table"]] or tb
+        col, val = r[ix["Column"]], r[ix["Proposed value"]]
+        if not col or col == "(pipeline label)" or not val.strip():
+            out.append([val])
+            continue
+        kind = ("view" if is_view(tb) else "table") if col == "(table description)" else "column"
+        new = format_description(kind, val)
+        out.append([new])
+        if new != val:
+            changed += 1
+            if shown < 8:
+                shown += 1
+                print("  %s %s:\n    before: %r\n    after:  %r" % (tb, col, val[:160], new[:160]))
+    path = os.path.join(wd, "%s_proposed_values.tsv" % a.product)
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        for r in out:
+            fh.write(cell(r[0]) + "\r\n")
+    print("%d of %d proposed values changed by formatting." % (changed, len(out) - 1))
+    print("Wrote", path)
+    if changed:
+        print("NEXT: open it in Notepad, select all, copy, click the Proposed value header cell (row 1) and paste. Then export the tab again for apply.")
+    else:
+        print("Nothing to paste back: the sheet already holds the final text.")
+
+
 def decode_blocks(migration_text):
     """Last description/label per object that the migration would set, as BigQuery would see it."""
     last = {}
@@ -865,12 +977,14 @@ def cmd_verify(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name, fn in (("validate", cmd_validate), ("extract", cmd_extract), ("flag", cmd_flag), ("sheet", cmd_sheet),
+    for name, fn in (("validate", cmd_validate), ("extract", cmd_extract), ("format", cmd_format), ("flag", cmd_flag), ("sheet", cmd_sheet),
                      ("apply", cmd_apply), ("check", cmd_check), ("verify", cmd_verify), ("sources", cmd_sources)):
         p = sub.add_parser(name)
         p.add_argument("--product", required=True, help="short name, e.g. p3bill")
         p.add_argument("--team", default="c360", help="team folder under products/ and work/ (default c360)")
         p.set_defaults(fn=fn)
+        if name == "format":
+            p.add_argument("--input", required=True, help="the reviewed sheet tab exported as TSV")
         if name == "apply":
             p.add_argument("--input", required=True, help="the reviewed sheet tab exported as TSV")
             p.add_argument("--dry-run", action="store_true")
