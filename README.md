@@ -1,10 +1,6 @@
 # Description sync (KT)
 
-Aligns the BigQuery table, view and column descriptions and the `pipeline` label of one data
-product with what TDS (Aaditya Jhawar's team) wants, in the repo `cio-datahub-dsc-etl`.
-Done for BILLE (`billing-bille`). Next: p3bill (`billing-p3bill`).
-
-This folder lives outside the repo. The only things that ever change in the repo are the
+This folder lives outside the DH1 repo. The only things that ever change in the repo are the
 `schema.json` and `migration.sh` of the product's tables, in a new branch. Nothing is committed or
 pushed by the tool: you review `git diff`, then stage, commit and push yourself.
 
