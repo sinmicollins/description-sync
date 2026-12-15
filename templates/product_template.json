@@ -14,51 +14,5 @@
   "abbr_table": "cio-datahub-work-pr-0be526.datahub_operations.bq_abbr_list",
   "abbr_column": "abbr_val",
   "abbr_word_column": "kywrd_desc",
-  "abbr_overrides": {
-    "sec": {
-      "table": [
-        "section"
-      ],
-      "column": [
-        "second",
-        "section"
-      ],
-      "avoid": [
-        "security",
-        "secondary"
-      ]
-    },
-    "pi": {
-      "table": [
-        "product instance"
-      ],
-      "avoid": [
-        "personal identification",
-        "predicted interval",
-        "partner interaction",
-        "price index"
-      ]
-    },
-    "rm": {
-      "column": [
-        "roaming"
-      ],
-      "avoid": [
-        "room"
-      ]
-    },
-    "mb": {
-      "column": [
-        "megabyte"
-      ],
-      "avoid": [
-        "manitoba"
-      ]
-    },
-    "cust": {
-      "avoid": [
-        "custody"
-      ]
-    }
-  }
+  "abbr_overrides": {}
 }

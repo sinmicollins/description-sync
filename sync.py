@@ -476,34 +476,33 @@ def pick_candidate(cands, name, level, kind, overrides, min_score=70):
     return first if first else (None, [])
 
 
-def find_unclear_abbrs(ex, abbr, ov):
-    """Abbreviations in the table and column names (used in two or more objects) whose meaning
-    has to be confirmed: several meanings in the shared table, none, or one that no existing
-    description uses. Skips ordinary words, and the ones TDS already confirmed in abbr_overrides.
-    Returns {token: 'sec (shared table: second)'}."""
+def find_abbrs(ex, abbr, ov):
+    """Every abbreviation in the table and column names (ordinary words and the ones TDS already
+    confirmed in abbr_overrides left out), with the meaning(s) the shared table gives, for TDS to
+    confirm. Returns {token: {"text": "cust = customer", "single": "customer" or ""}}; 'single' is set
+    when the shared table has only one meaning (spellings of one word count as one)."""
     use, texts = {}, {}
 
-    def add(name, label, desc_list):
+    def add(name, desc_list):
         for tok in set(name.lower().split("_")):
             if len(tok) < 2 or tok.isdigit() or tok in TOKEN_STOP or tok == "bq":
                 continue
-            use.setdefault(tok, set()).add(label)
+            use.setdefault(tok, 0)
+            use[tok] += 1
             texts.setdefault(tok, []).extend(d for d in desc_list if d)
     for key, item in ex["tables"].items():
-        cands = [c["text"] for c in ex["sources"]["tables"].get(key, [])]
-        add(item["table"], item["table"], [item["repo"]["description"]] + cands)
+        add(item["table"], [item["repo"]["description"]] + [c["text"] for c in ex["sources"]["tables"].get(key, [])])
         for c in item["repo"]["columns"]:
             cc = [x["text"] for x in ex["sources"]["columns"].get(key + "." + c["name"], [])]
-            add(c["name"], item["table"] + "." + c["name"], [c["description"]] + cc)
+            add(c["name"], [c["description"]] + cc)
     out = {}
-    for tok, objs in use.items():
-        if len(objs) < 2 or (ov.get(tok) or {}).get("confirmed"):
+    for tok in use:
+        if (ov.get(tok) or {}).get("confirmed"):
             continue
         words = sorted(abbr.get(tok, []))
-        if not words and len(tok) >= 5 and tok not in ov and any(
+        if not words and len(tok) >= 4 and any(
                 re.search(r"\b%s\b" % re.escape(tok), t or "", re.I) for t in texts[tok]):
             continue  # an ordinary word that the descriptions already use (billing, voice, cycle ...)
-        evidence = {w: sum(1 for t in texts[tok] if w[:6] in (t or "").lower()) for w in words}
         groups = []  # spellings of one word (charge, charges, charging) count as one meaning
         for w in words:
             for g in groups:
@@ -512,9 +511,11 @@ def find_unclear_abbrs(ex, abbr, ov):
                     break
             else:
                 groups.append([w])
-        if len(groups) == 1 and any(evidence[w] > 0 for w in groups[0]) and tok not in ov:
-            continue
-        out[tok] = "%s (%s)" % (tok, ("shared table: " + ", ".join(words)) if words else "not in the shared table")
+        shown = [min(g, key=len) for g in groups]
+        if shown == [tok] and len(tok) >= 3 and any(re.search(r"\b%s\b" % re.escape(tok), t or "") for t in texts[tok]):
+            continue  # the shared table only maps the word to itself and the descriptions use it as a word (air, data, plan)
+        out[tok] = {"text": "%s = %s" % (tok, " / ".join(shown) if shown else "?"),
+                    "single": shown[0] if len(groups) == 1 and shown[0] != tok else ""}
     return out
 
 
@@ -559,6 +560,12 @@ def cmd_abbrs(a):
                 cur = found.setdefault(tok, {})
                 for k, v in e.items():
                     cur[k] = sorted(set(cur.get(k, []) + v)) if k == "avoid" else v
+    if a.accept_listed:  # TDS signed off the listed proposals that have one clear meaning
+        ab_p = os.path.join(work_dir(a.product), "abbrs.json")
+        listed = json.load(open(ab_p, encoding="utf-8")) if os.path.exists(ab_p) else {}
+        for tok, v in listed.items():
+            if v.get("single") and tok not in found:
+                found[tok] = {"table": [v["single"]], "column": [v["single"]]}
     path = cfg_path(a.product)
     raw = json.load(open(path, encoding="utf-8-sig"))
     ov = raw.get("abbr_overrides") or {}
@@ -595,9 +602,10 @@ def cmd_flag(a):
             flags.append({"level": "COLUMN", "dataset": item["dataset"], "table": item["table"], "column": c["name"],
                           "current": cur, "reasons": rs, "candidates": cands})
     json.dump(flags, open(os.path.join(wd, "flags.json"), "w", encoding="utf-8"), indent=1)
-    unclear = find_unclear_abbrs(ex, abbr, cfg.get("abbr_overrides") or {}) if abbr else {}
+    unclear = find_abbrs(ex, abbr, cfg.get("abbr_overrides") or {}) if abbr else {}
     json.dump(unclear, open(os.path.join(wd, "abbrs.json"), "w", encoding="utf-8"), indent=1)
-    print("%d abbreviations need TDS to confirm their meaning (listed on the sheet)" % len(unclear))
+    print("%d abbreviations listed on the sheet for TDS to confirm (%d with one clear meaning, %d unclear)" % (
+        len(unclear), sum(1 for v in unclear.values() if v["single"]), sum(1 for v in unclear.values() if not v["single"])))
     n = [f for f in flags if f["reasons"]]
     print("Wrote", os.path.join(wd, "flags.json"))
     print("%d of %d descriptions flagged" % (len(n), len(flags)))
@@ -729,7 +737,7 @@ def cmd_sheet(a):
             t_status = STATUS_TODO
             note = (note + " " if note else "") + "Check the abbreviations: " + "; ".join(ap) + "."
         names = [t] + [c["name"] for c in item["repo"]["columns"]]
-        t_abbrs = [unclear[x] for x in sorted({x for nm in names for x in nm.lower().split("_")} & set(unclear))]
+        t_abbrs = [unclear[x]["text"] for x in sorted({x for nm in names for x in nm.lower().split("_")} & set(unclear))]
         rows.append([item["dataset"], t, "(table description)", ctype, t_src, "", "", cur_t, prop_t,
                      t_origin, t_status, "", "", note, "\n".join(t_abbrs), "", "", ""])
         rows.append(["", "", "(pipeline label)", "Label change to " + cfg["pipeline_label"], "", "", "", "",
@@ -765,7 +773,7 @@ def cmd_sheet(a):
             if ap:
                 status = STATUS_TODO
                 cnote = (cnote + " " if cnote else "") + "Check the abbreviations: " + "; ".join(ap) + "."
-            c_abbrs = [unclear[x] for x in sorted(set(n.lower().split("_")) & set(unclear))]
+            c_abbrs = [unclear[x]["text"] for x in sorted(set(n.lower().split("_")) & set(unclear))]
             rows.append(["", "", n, ct, src, cur_score, score, cur, prop, origin, status, "", "", cnote,
                          "\n".join(c_abbrs), "", "", ""])
     out = os.path.join(wd, "%s_sheet.tsv" % a.product)
@@ -1138,6 +1146,8 @@ def main():
         p.set_defaults(fn=fn)
         if name == "abbrs":
             p.add_argument("--input", required=True, help="the reviewed sheet tab exported as TSV")
+            p.add_argument("--accept-listed", action="store_true",
+                           help="also confirm every listed abbreviation that has one clear meaning and no TDS answer")
         if name == "format":
             p.add_argument("--input", required=True, help="the reviewed sheet tab exported as TSV")
         if name == "apply":

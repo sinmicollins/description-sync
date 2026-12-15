@@ -1,26 +1,418 @@
 {
- "fr": "fr (shared table: french, from)",
- "sec": "sec (shared table: second)",
- "ban": "ban (not in the shared table)",
- "cust": "cust (shared table: customer)",
- "bacct": "bacct (shared table: ban, bap, billing account)",
- "inv": "inv (not in the shared table)",
- "gst": "gst (shared table: goods and services tax, gst)",
- "qst": "qst (not in the shared table)",
- "ld": "ld (shared table: ld, long distance)",
- "min": "min (shared table: minimize, minimum, minute, minutes)",
- "ptt": "ptt (not in the shared table)",
- "dom": "dom (not in the shared table)",
- "usintl": "usintl (not in the shared table)",
- "saf": "saf (not in the shared table)",
- "saving": "saving (not in the shared table)",
- "chg": "chg (not in the shared table)",
- "mb": "mb (shared table: manitoba, megabyte)",
- "dshr": "dshr (not in the shared table)",
- "rm": "rm (shared table: room)",
- "othr": "othr (not in the shared table)",
- "pi": "pi (shared table: partner interaction, pip, poduct instance)",
- "inst": "inst (not in the shared table)",
- "prcplan": "prcplan (not in the shared table)",
- "srv": "srv (shared table: serve)"
+ "srvc": {
+  "text": "srvc = service",
+  "single": "service"
+ },
+ "ref": {
+  "text": "ref = reference",
+  "single": "reference"
+ },
+ "fr": {
+  "text": "fr = french / from",
+  "single": ""
+ },
+ "create": {
+  "text": "create = create",
+  "single": ""
+ },
+ "updt": {
+  "text": "updt = update",
+  "single": "update"
+ },
+ "type": {
+  "text": "type = ?",
+  "single": ""
+ },
+ "ln": {
+  "text": "ln = line",
+  "single": "line"
+ },
+ "typ": {
+  "text": "typ = type",
+  "single": "type"
+ },
+ "itm": {
+  "text": "itm = item",
+  "single": "item"
+ },
+ "en": {
+  "text": "en = english",
+  "single": "english"
+ },
+ "desc": {
+  "text": "desc = describe",
+  "single": "describe"
+ },
+ "grp": {
+  "text": "grp = group",
+  "single": "group"
+ },
+ "sec": {
+  "text": "sec = second",
+  "single": "second"
+ },
+ "adjmt": {
+  "text": "adjmt = adjustment",
+  "single": "adjustment"
+ },
+ "ban": {
+  "text": "ban = ?",
+  "single": ""
+ },
+ "wls": {
+  "text": "wls = wireless",
+  "single": "wireless"
+ },
+ "adj": {
+  "text": "adj = adjust",
+  "single": "adjust"
+ },
+ "acc": {
+  "text": "acc = access",
+  "single": "access"
+ },
+ "billg": {
+  "text": "billg = billing",
+  "single": "billing"
+ },
+ "cycl": {
+  "text": "cycl = cycle",
+  "single": "cycle"
+ },
+ "yr": {
+  "text": "yr = year",
+  "single": "year"
+ },
+ "mth": {
+  "text": "mth = month",
+  "single": "month"
+ },
+ "cust": {
+  "text": "cust = customer",
+  "single": "customer"
+ },
+ "bacct": {
+  "text": "bacct = ban / bap / billing account",
+  "single": ""
+ },
+ "prod": {
+  "text": "prod = product",
+  "single": "product"
+ },
+ "instnc": {
+  "text": "instnc = instance",
+  "single": "instance"
+ },
+ "catlg": {
+  "text": "catlg = catalog",
+  "single": "catalog"
+ },
+ "prim": {
+  "text": "prim = primary",
+  "single": "primary"
+ },
+ "pp": {
+  "text": "pp = price plan",
+  "single": "price plan"
+ },
+ "equip": {
+  "text": "equip = equip",
+  "single": ""
+ },
+ "acct": {
+  "text": "acct = account",
+  "single": "account"
+ },
+ "clnt": {
+  "text": "clnt = client",
+  "single": "client"
+ },
+ "src": {
+  "text": "src = source",
+  "single": "source"
+ },
+ "invc": {
+  "text": "invc = invoice",
+  "single": "invoice"
+ },
+ "struct": {
+  "text": "struct = structure",
+  "single": "structure"
+ },
+ "feat": {
+  "text": "feat = feature",
+  "single": "feature"
+ },
+ "amt": {
+  "text": "amt = amount",
+  "single": "amount"
+ },
+ "ind": {
+  "text": "ind = indicate",
+  "single": "indicate"
+ },
+ "inv": {
+  "text": "inv = ?",
+  "single": ""
+ },
+ "tot": {
+  "text": "tot = total",
+  "single": "total"
+ },
+ "chrg": {
+  "text": "chrg = charge",
+  "single": "charge"
+ },
+ "prc": {
+  "text": "prc = price",
+  "single": "price"
+ },
+ "hst": {
+  "text": "hst = hst",
+  "single": ""
+ },
+ "pst": {
+  "text": "pst = provincial sales tax",
+  "single": "provincial sales tax"
+ },
+ "gst": {
+  "text": "gst = goods and services tax / gst",
+  "single": ""
+ },
+ "qst": {
+  "text": "qst = ?",
+  "single": ""
+ },
+ "oth": {
+  "text": "oth = other",
+  "single": "other"
+ },
+ "cr": {
+  "text": "cr = credit",
+  "single": "credit"
+ },
+ "val": {
+  "text": "val = value",
+  "single": "value"
+ },
+ "disc": {
+  "text": "disc = discount",
+  "single": "discount"
+ },
+ "ntwk": {
+  "text": "ntwk = network",
+  "single": "network"
+ },
+ "vc": {
+  "text": "vc = voice",
+  "single": "voice"
+ },
+ "lcl": {
+  "text": "lcl = local",
+  "single": "local"
+ },
+ "pgr": {
+  "text": "pgr = pager",
+  "single": "pager"
+ },
+ "ld": {
+  "text": "ld = ld / long distance",
+  "single": ""
+ },
+ "avail": {
+  "text": "avail = avail",
+  "single": ""
+ },
+ "qty": {
+  "text": "qty = quantity",
+  "single": "quantity"
+ },
+ "min": {
+  "text": "min = minimum / minute",
+  "single": ""
+ },
+ "usg": {
+  "text": "usg = usage",
+  "single": "usage"
+ },
+ "contrib": {
+  "text": "contrib = contribute",
+  "single": "contribute"
+ },
+ "bfr": {
+  "text": "bfr = buffer",
+  "single": "buffer"
+ },
+ "ovr": {
+  "text": "ovr = over",
+  "single": "over"
+ },
+ "actl": {
+  "text": "actl = actual",
+  "single": "actual"
+ },
+ "ph": {
+  "text": "ph = phone",
+  "single": "phone"
+ },
+ "incl": {
+  "text": "incl = include",
+  "single": "include"
+ },
+ "ptt": {
+  "text": "ptt = ?",
+  "single": ""
+ },
+ "priv": {
+  "text": "priv = private",
+  "single": "private"
+ },
+ "dom": {
+  "text": "dom = ?",
+  "single": ""
+ },
+ "usintl": {
+  "text": "usintl = ?",
+  "single": ""
+ },
+ "surchrg": {
+  "text": "surchrg = surcharge",
+  "single": "surcharge"
+ },
+ "saf": {
+  "text": "saf = ?",
+  "single": ""
+ },
+ "saving": {
+  "text": "saving = ?",
+  "single": ""
+ },
+ "chg": {
+  "text": "chg = ?",
+  "single": ""
+ },
+ "mb": {
+  "text": "mb = manitoba / megabyte",
+  "single": ""
+ },
+ "us": {
+  "text": "us = united states",
+  "single": "united states"
+ },
+ "rm": {
+  "text": "rm = room",
+  "single": "room"
+ },
+ "na": {
+  "text": "na = north america",
+  "single": "north america"
+ },
+ "int": {
+  "text": "int = interest",
+  "single": "interest"
+ },
+ "cnt": {
+  "text": "cnt = count",
+  "single": "count"
+ },
+ "proratd": {
+  "text": "proratd = prorated",
+  "single": "prorated"
+ },
+ "pi": {
+  "text": "pi = partner interaction / pip / poduct instance",
+  "single": ""
+ },
+ "inst": {
+  "text": "inst = ?",
+  "single": ""
+ },
+ "subscn": {
+  "text": "subscn = subscription",
+  "single": "subscription"
+ },
+ "subscr": {
+  "text": "subscr = subscriber",
+  "single": "subscriber"
+ },
+ "pkg": {
+  "text": "pkg = package",
+  "single": "package"
+ },
+ "prcplan": {
+  "text": "prcplan = ?",
+  "single": ""
+ },
+ "msg": {
+  "text": "msg = message",
+  "single": "message"
+ },
+ "bal": {
+  "text": "bal = balance",
+  "single": "balance"
+ },
+ "pymt": {
+  "text": "pymt = payment",
+  "single": "payment"
+ },
+ "undr": {
+  "text": "undr = under",
+  "single": "under"
+ },
+ "intl": {
+  "text": "intl = international",
+  "single": "international"
+ },
+ "wkend": {
+  "text": "wkend = weekend",
+  "single": "weekend"
+ },
+ "billd": {
+  "text": "billd = billed",
+  "single": "billed"
+ },
+ "kb": {
+  "text": "kb = kilobyte / knowbility",
+  "single": ""
+ },
+ "dnload": {
+  "text": "dnload = download",
+  "single": "download"
+ },
+ "srv": {
+  "text": "srv = serve",
+  "single": "serve"
+ },
+ "soc": {
+  "text": "soc = service offering code",
+  "single": "service offering code"
+ },
+ "alt": {
+  "text": "alt = alternate",
+  "single": "alternate"
+ },
+ "dsply": {
+  "text": "dsply = display",
+  "single": "display"
+ },
+ "suprs": {
+  "text": "suprs = ?",
+  "single": ""
+ },
+ "str": {
+  "text": "str = string",
+  "single": "string"
+ },
+ "resrc": {
+  "text": "resrc = resource",
+  "single": "resource"
+ },
+ "dtl": {
+  "text": "dtl = detail",
+  "single": "detail"
+ },
+ "svgs": {
+  "text": "svgs = savings",
+  "single": "savings"
+ }
 }
