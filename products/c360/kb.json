@@ -1,0 +1,33 @@
+{
+  "team": "c360",
+  "product": "kb",
+  "pipeline_label": "billing-kb",
+  "repo_path": "../cio-datahub-dsc-etl",
+  "repo_schemas_root": "schemas/project_enterprise",
+  "tables": [
+    "ent_cust_bill.bq_adjustment_reason_dim",
+    "ent_cust_bill.bq_prod_instnc_wls_billg_jrnl_dtl",
+    "ent_cust_bill.bq_wls_adjmt_dtl",
+    "ent_cust_bill.bq_wls_adjmt_rsn",
+    "ent_cust_bill.bq_wls_bill_dtl",
+    "ent_cust_bill.bq_wls_bill_subsc_dtl",
+    "ent_cust_bill.bq_wls_chrg_dtl",
+    "ent_cust_bill.bq_wls_coll_dtl",
+    "ent_cust_bill.bq_wls_coll_stat",
+    "ent_cust_bill.bq_wls_cycl_instnc",
+    "ent_cust_bill.bq_wls_gl_split_rptg_dtl",
+    "ent_cust_bill.bq_wls_inv_itm",
+    "ent_cust_bill.bq_wls_ipdr_dtl",
+    "ent_cust_bill.bq_wls_pend_adjmt_dtl",
+    "ent_cust_bill.bq_wls_pymt_actv_dtl",
+    "ent_cust_bill.bq_wls_pymt_dtl",
+    "ent_cust_bill.bq_wls_rds_ar_jrnl",
+    "ent_cust_bill.bq_wls_write_off_dtl"
+  ],
+  "branch": "feat-kb-metadata-descriptions",
+  "descriptions_project": "cio-datahub-ui-np-4f52b9",
+  "ent_project": "cio-datahub-enterprise-pr-183a",
+  "abbr_table": "cio-datahub-work-pr-0be526.datahub_operations.bq_abbr_list",
+  "abbr_column": "abbr_val",
+  "abbr_word_column": "kywrd_desc"
+}
