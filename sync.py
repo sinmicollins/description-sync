@@ -9,6 +9,7 @@ Usage (needs Python 3.9+, the bq CLI logged in, and git):
 
     python sync.py validate --product p3bill
     python sync.py extract --product p3bill
+    python sync.py abbrs   --product p3bill
     python sync.py flag    --product p3bill
     python sync.py sources --product p3bill
     python sync.py sheet   --product p3bill
@@ -40,7 +41,8 @@ ENVS = {
 }
 SHEET_HEADER = ["Dataset", "Table", "Column", "Change type", "Winning source", "Current score",
                 "Proposed score", "Current value", "Proposed value", "Proposed value origin", "Status",
-                "BigQuery label", "Repo label (schema.json)", "Note", "TDS response", "Comments"]
+                "BigQuery label", "Repo label (schema.json)", "Note", "Abbreviations to confirm",
+                "Abbreviation meanings (TDS)", "TDS response", "Comments"]
 STATUS_TODO, STATUS_DONE = "TDS to confirm", "Confirmed"
 ORIGINS = ["BigQuery (existing)", "Collibra (existing)", "AI generated (legacy job)",
            "AI generated (Knowledge Catalog)", "Written by team", "AI generated (new draft)"]
@@ -74,6 +76,8 @@ function formatSheet() {
   sh.setColumnWidth(C("Proposed value origin"), 190);
   sh.setColumnWidth(C("Status"), 130);
   sh.setColumnWidth(C("Note"), 300);
+  sh.setColumnWidth(C("Abbreviations to confirm"), 260);
+  sh.setColumnWidth(C("Abbreviation meanings (TDS)"), 260);
   var body = sh.getRange(2, 1, rows - 1, cols);
   var marked = sh.getRange(2, 3, rows - 1, C("Status") - 2);
   var rule = function (formula, bg, bold, range) {
@@ -438,6 +442,136 @@ def best_candidate(cands):
     return max(good, key=lambda x: x["score"] or 0, default=None)
 
 
+def abbr_problems(name, text, level, overrides):
+    """Checks the text against the product's abbr_overrides (products/<team>/<product>.json), for
+    every abbreviation in the object's name. Each override can have, per token:
+      "table" / "column": words the text should use at that level, "avoid": wrong expansions.
+    Returns a list of problems (empty when fine or when the token has no override)."""
+    out, low = [], (text or "").lower()
+    for tok in name.lower().split("_"):
+        ov = overrides.get(tok)
+        if not ov:
+            continue
+        for bad in ov.get("avoid", []):
+            if bad.lower() in low:
+                out.append("%s: text says '%s'" % (tok, bad))
+        want = ov.get(level) or ov.get("any") or []
+        if want and not any(w.lower()[:6] in low for w in want):
+            out.append("%s: text does not say %s" % (tok, " / ".join(want)))
+    return out
+
+
+def pick_candidate(cands, name, level, kind, overrides, min_score=70):
+    """Best source description with a score of min_score or more. When the best one fails the
+    abbreviation check, a clean one from another source wins. Returns (candidate, problems)."""
+    good = [x for x in cands if x["text"] and not PLACEHOLDER.search(x["text"]) and (x["score"] or 0) >= min_score]
+    good.sort(key=lambda x: -(x["score"] or 0))
+    first = None
+    for x in good:
+        pr = abbr_problems(name, format_description(kind, x["text"]), level, overrides)
+        if not pr:
+            return x, []
+        if first is None:
+            first = (x, pr)
+    return first if first else (None, [])
+
+
+def find_unclear_abbrs(ex, abbr, ov):
+    """Abbreviations in the table and column names (used in two or more objects) whose meaning
+    has to be confirmed: several meanings in the shared table, none, or one that no existing
+    description uses. Skips ordinary words, and the ones TDS already confirmed in abbr_overrides.
+    Returns {token: 'sec (shared table: second)'}."""
+    use, texts = {}, {}
+
+    def add(name, label, desc_list):
+        for tok in set(name.lower().split("_")):
+            if len(tok) < 2 or tok.isdigit() or tok in TOKEN_STOP or tok == "bq":
+                continue
+            use.setdefault(tok, set()).add(label)
+            texts.setdefault(tok, []).extend(d for d in desc_list if d)
+    for key, item in ex["tables"].items():
+        cands = [c["text"] for c in ex["sources"]["tables"].get(key, [])]
+        add(item["table"], item["table"], [item["repo"]["description"]] + cands)
+        for c in item["repo"]["columns"]:
+            cc = [x["text"] for x in ex["sources"]["columns"].get(key + "." + c["name"], [])]
+            add(c["name"], item["table"] + "." + c["name"], [c["description"]] + cc)
+    out = {}
+    for tok, objs in use.items():
+        if len(objs) < 2 or (ov.get(tok) or {}).get("confirmed"):
+            continue
+        words = sorted(abbr.get(tok, []))
+        if not words and len(tok) >= 5 and tok not in ov and any(
+                re.search(r"\b%s\b" % re.escape(tok), t or "", re.I) for t in texts[tok]):
+            continue  # an ordinary word that the descriptions already use (billing, voice, cycle ...)
+        evidence = {w: sum(1 for t in texts[tok] if w[:6] in (t or "").lower()) for w in words}
+        groups = []  # spellings of one word (charge, charges, charging) count as one meaning
+        for w in words:
+            for g in groups:
+                if any(w[:5] == x[:5] or w.startswith(x) or x.startswith(w) for x in g):
+                    g.append(w)
+                    break
+            else:
+                groups.append([w])
+        if len(groups) == 1 and any(evidence[w] > 0 for w in groups[0]) and tok not in ov:
+            continue
+        out[tok] = "%s (%s)" % (tok, ("shared table: " + ", ".join(words)) if words else "not in the shared table")
+    return out
+
+
+def parse_meanings(text):
+    """'sec = section; sec (column) = second / section; sec != security, secondary' -> {tok: entry}."""
+    res = {}
+    for part in re.split(r"[;\n]+", text or ""):
+        part = part.strip()
+        if not part:
+            continue
+        m = re.match(r"^(\w+)\s*!=\s*(.+)$", part)
+        if m:
+            res.setdefault(m.group(1).lower(), {}).setdefault("avoid", []).extend(
+                w.strip() for w in m.group(2).split(",") if w.strip())
+            continue
+        m = re.match(r"^(\w+)\s*(?:\((table|column)\))?\s*=\s*(.+)$", part, re.I)
+        if not m:
+            continue
+        words = [w.strip() for w in m.group(3).split("/") if w.strip()]
+        e = res.setdefault(m.group(1).lower(), {})
+        for lvl in ((m.group(2).lower(),) if m.group(2) else ("table", "column")):
+            e[lvl] = words
+    return res
+
+
+def cmd_abbrs(a):
+    """Reads the confirmed meanings from the reviewed sheet (column 'Abbreviation meanings (TDS)',
+    exported as TSV) and writes them into abbr_overrides of the product file."""
+    import csv
+    csv.field_size_limit(10 ** 8)
+    load_cfg(a.product)
+    with open(a.input, encoding="utf-8", newline="") as fh:
+        rows = list(csv.reader(fh, delimiter="\t"))
+    hdr = rows[0]
+    if "Abbreviation meanings (TDS)" not in hdr:
+        sys.exit("The input must be the sheet tab exported as TSV (no column 'Abbreviation meanings (TDS)')")
+    i = hdr.index("Abbreviation meanings (TDS)")
+    found = {}
+    for r in rows[1:]:
+        if len(r) > i:
+            for tok, e in parse_meanings(r[i]).items():
+                cur = found.setdefault(tok, {})
+                for k, v in e.items():
+                    cur[k] = sorted(set(cur.get(k, []) + v)) if k == "avoid" else v
+    path = cfg_path(a.product)
+    raw = json.load(open(path, encoding="utf-8-sig"))
+    ov = raw.get("abbr_overrides") or {}
+    for tok, e in found.items():
+        e["confirmed"] = True
+        ov[tok] = e
+        print("  %s -> %s" % (tok, "; ".join("%s: %s" % (k, "/".join(v) if isinstance(v, list) else v) for k, v in e.items() if k != "confirmed")))
+    raw["abbr_overrides"] = ov
+    json.dump(raw, open(path, "w", encoding="utf-8", newline="\n"), indent=2)
+    open(path, "a", encoding="utf-8").write("\n")
+    print("Saved %d confirmed abbreviation(s) into %s. Run flag and sheet again to use them." % (len(found), path))
+
+
 def cmd_flag(a):
     cfg = load_cfg(a.product)
     wd = work_dir(a.product)
@@ -461,6 +595,9 @@ def cmd_flag(a):
             flags.append({"level": "COLUMN", "dataset": item["dataset"], "table": item["table"], "column": c["name"],
                           "current": cur, "reasons": rs, "candidates": cands})
     json.dump(flags, open(os.path.join(wd, "flags.json"), "w", encoding="utf-8"), indent=1)
+    unclear = find_unclear_abbrs(ex, abbr, cfg.get("abbr_overrides") or {}) if abbr else {}
+    json.dump(unclear, open(os.path.join(wd, "abbrs.json"), "w", encoding="utf-8"), indent=1)
+    print("%d abbreviations need TDS to confirm their meaning (listed on the sheet)" % len(unclear))
     n = [f for f in flags if f["reasons"]]
     print("Wrote", os.path.join(wd, "flags.json"))
     print("%d of %d descriptions flagged" % (len(n), len(flags)))
@@ -547,6 +684,9 @@ def cmd_sheet(a):
     fl = {(f["table"], f["column"]): f for f in flags}
     sp_ = os.path.join(wd, "sources.json")
     sources = json.load(open(sp_, encoding="utf-8")) if os.path.exists(sp_) else {}
+    ov = cfg.get("abbr_overrides") or {}
+    ab_p = os.path.join(wd, "abbrs.json")
+    unclear = json.load(open(ab_p, encoding="utf-8")) if os.path.exists(ab_p) else {}
     rows = [SHEET_HEADER]
     for key, item in ex["tables"].items():
         t = item["table"]
@@ -556,13 +696,13 @@ def cmd_sheet(a):
         d = decisions.get(key + ".(table)", {})
         f_t = fl.get((t, ""), {})
         srcs = sources.get(key, {}).get("sources", [])
-        t_origin, needs_new, picked = ORIGINS[0], False, False
+        t_origin, needs_new, picked, t_src = ORIGINS[0], False, False, d.get("source", "")
         if d.get("text"):
             base, t_origin = d["text"], origin_of(d.get("source")) or "Written by team"
         elif f_t.get("reasons"):
-            bc = best_candidate(f_t.get("candidates", []))
-            if bc and (bc["score"] or 0) >= 70:
-                base, t_origin, picked = bc["text"], origin_of(bc["source"]), True
+            bc, _ = pick_candidate(f_t.get("candidates", []), t, kind_t, kind_t, ov)
+            if bc:
+                base, t_origin, picked, t_src = bc["text"], origin_of(bc["source"]), True, bc["source"]
             else:
                 base, needs_new, t_origin = "", True, ""
         else:
@@ -584,11 +724,17 @@ def cmd_sheet(a):
             note = (note + " " if note else "") + (
                 "The 'is sourced from' sentence lists the staging tables found by following the work views that load this table in cio-datahub-dsc-etl.")
         t_status = STATUS_TODO if (d.get("text") or needs_new or status_for(t_origin)) else ""
-        rows.append([item["dataset"], t, "(table description)", ctype, d.get("source", ""), "", "", cur_t, prop_t,
-                     t_origin, t_status, "", "", note, "", ""])
+        ap = abbr_problems(t, prop_t, kind_t, ov) if prop_t else []
+        if ap:
+            t_status = STATUS_TODO
+            note = (note + " " if note else "") + "Check the abbreviations: " + "; ".join(ap) + "."
+        names = [t] + [c["name"] for c in item["repo"]["columns"]]
+        t_abbrs = [unclear[x] for x in sorted({x for nm in names for x in nm.lower().split("_")} & set(unclear))]
+        rows.append([item["dataset"], t, "(table description)", ctype, t_src, "", "", cur_t, prop_t,
+                     t_origin, t_status, "", "", note, "\n".join(t_abbrs), "", "", ""])
         rows.append(["", "", "(pipeline label)", "Label change to " + cfg["pipeline_label"], "", "", "", "",
                      cfg["pipeline_label"], "", "", (live_pr.get("labels") or {}).get("pipeline", ""),
-                     item["repo"]["labels"].get("pipeline", ""), "", "", ""])
+                     item["repo"]["labels"].get("pipeline", ""), "", "", "", "", ""])
         live_cols = {c["name"]: c["description"] for c in (live_pr.get("columns") or [])}
         for c in item["repo"]["columns"]:
             n = c["name"]
@@ -602,8 +748,8 @@ def cmd_sheet(a):
                 origin = origin_of(src) or "Written by team"
                 status = STATUS_TODO
             elif f.get("reasons"):
-                b = best_candidate(cands)
-                if b and (b["score"] or 0) >= 70:
+                b, _ = pick_candidate(cands, n, "column", "column", ov)
+                if b:
                     prop, src, score, ct = format_description("column", b["text"]), b["source"], b["score"], "Weak in BigQuery"
                     origin = origin_of(src)
                     status = status_for(origin)
@@ -614,7 +760,14 @@ def cmd_sheet(a):
                 prop, src, score = format_description("column", cur), "", ""
                 ct = "No change" if prop == (cur or "").strip() else "Format change"
                 origin, status = ORIGINS[0], ""
-            rows.append(["", "", n, ct, src, cur_score, score, cur, prop, origin, status, "", "", d.get("note", ""), "", ""])
+            cnote = d.get("note", "")
+            ap = abbr_problems(n, prop, "column", ov) if prop else []
+            if ap:
+                status = STATUS_TODO
+                cnote = (cnote + " " if cnote else "") + "Check the abbreviations: " + "; ".join(ap) + "."
+            c_abbrs = [unclear[x] for x in sorted(set(n.lower().split("_")) & set(unclear))]
+            rows.append(["", "", n, ct, src, cur_score, score, cur, prop, origin, status, "", "", cnote,
+                         "\n".join(c_abbrs), "", "", ""])
     out = os.path.join(wd, "%s_sheet.tsv" % a.product)
     with open(out, "w", encoding="utf-8", newline="") as fh:
         for r in rows:
@@ -977,12 +1130,14 @@ def cmd_verify(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name, fn in (("validate", cmd_validate), ("extract", cmd_extract), ("format", cmd_format), ("flag", cmd_flag), ("sheet", cmd_sheet),
+    for name, fn in (("validate", cmd_validate), ("extract", cmd_extract), ("abbrs", cmd_abbrs), ("format", cmd_format), ("flag", cmd_flag), ("sheet", cmd_sheet),
                      ("apply", cmd_apply), ("check", cmd_check), ("verify", cmd_verify), ("sources", cmd_sources)):
         p = sub.add_parser(name)
         p.add_argument("--product", required=True, help="short name, e.g. p3bill")
         p.add_argument("--team", default="c360", help="team folder under products/ and work/ (default c360)")
         p.set_defaults(fn=fn)
+        if name == "abbrs":
+            p.add_argument("--input", required=True, help="the reviewed sheet tab exported as TSV")
         if name == "format":
             p.add_argument("--input", required=True, help="the reviewed sheet tab exported as TSV")
         if name == "apply":

@@ -1,0 +1,195 @@
+{
+ "ent_cust_bill.bq_data_srvc_ref": {
+  "views": [
+   "work_cust_bill.bq_data_srvc_ref_view"
+  ],
+  "sources": [
+   "staging_p3bill.bq_summary_group_type",
+   "staging_p3bill.bq_summary_row_type",
+   "staging_p3bill.bq_summary_usage_style"
+  ],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_line_item_type_ref": {
+  "views": [
+   "work_cust_bill.bq_line_item_type_ref_view"
+  ],
+  "sources": [
+   "staging_p3bill.bq_summary_column_type",
+   "staging_p3bill.bq_summary_group_type",
+   "staging_p3bill.bq_summary_row_type",
+   "staging_p3bill.bq_summary_usage_style"
+  ],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_voice_srvc_ref": {
+  "views": [
+   "work_cust_bill.bq_voice_srvc_ref_view"
+  ],
+  "sources": [
+   "staging_p3bill.bq_summary_group_type",
+   "staging_p3bill.bq_summary_row_type",
+   "staging_p3bill.bq_summary_usage_style"
+  ],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_ban_adjmt_sec_sum": {
+  "views": [
+   "work_cust_bill.bq_wls_ban_adjmt_sec_sum_view"
+  ],
+  "sources": [
+   "staging_p3bill.bq_client_account_structure",
+   "staging_p3bill.bq_invoice",
+   "staging_p3bill.bq_invoice_client",
+   "staging_p3bill.bq_payment_adjustment_detail",
+   "staging_p3bill.bq_wls_pend_bill_acct"
+  ],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_ban_inv_sum": {
+  "views": [
+   "work_cust_bill.bq_wls_ban_inv_sum_view"
+  ],
+  "sources": [
+   "staging_p3bill.bq_charge_credit_detail",
+   "staging_p3bill.bq_client_account_structure",
+   "staging_p3bill.bq_group_summary_detail",
+   "staging_p3bill.bq_invoice",
+   "staging_p3bill.bq_invoice_client",
+   "staging_p3bill.bq_minute_pooling_summary",
+   "staging_p3bill.bq_payment_adjustment_detail",
+   "staging_p3bill.bq_savings_detail",
+   "staging_p3bill.bq_service_plan",
+   "staging_p3bill.bq_summary_call_usage",
+   "staging_p3bill.bq_usage_discount",
+   "staging_p3bill.bq_usage_shr_summary",
+   "staging_p3bill.bq_wls_pend_bill_acct"
+  ],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_ban_othr_chrg_sec_sum": {
+  "views": [
+   "work_cust_bill.bq_wls_ban_othr_chrg_sec_sum_view"
+  ],
+  "sources": [
+   "staging_p3bill.bq_charge_credit_detail",
+   "staging_p3bill.bq_client_account_structure",
+   "staging_p3bill.bq_invoice",
+   "staging_p3bill.bq_invoice_client",
+   "staging_p3bill.bq_wls_pend_bill_acct"
+  ],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_pi_adjmt_sec_sum": {
+  "views": [
+   "work_cust_bill.bq_wls_pi_adjmt_sec_sum_view"
+  ],
+  "sources": [
+   "staging_p3bill.bq_client_account_structure",
+   "staging_p3bill.bq_invoice",
+   "staging_p3bill.bq_invoice_client",
+   "staging_p3bill.bq_payment_adjustment_detail",
+   "staging_p3bill.bq_wls_pend_bill_acct"
+  ],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_pi_data_srvc_sec_sum": {
+  "views": [
+   "work_cust_bill.bq_wls_pi_data_srvc_sec_sum_view"
+  ],
+  "sources": [
+   "ent_cust_bill.bq_voice_srvc_ref",
+   "staging_p3bill.bq_client_account_structure",
+   "staging_p3bill.bq_invoice",
+   "staging_p3bill.bq_invoice_client",
+   "staging_p3bill.bq_summary_call_usage",
+   "staging_p3bill.bq_wls_pend_bill_acct"
+  ],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_pi_inv_sum": {
+  "views": [
+   "work_cust_bill.bq_wls_pi_inv_sum_view"
+  ],
+  "sources": [
+   "staging_p3bill.bq_airtime_summary",
+   "staging_p3bill.bq_charge_credit_detail",
+   "staging_p3bill.bq_client_account_structure",
+   "staging_p3bill.bq_group_summary_detail",
+   "staging_p3bill.bq_invoice",
+   "staging_p3bill.bq_invoice_client",
+   "staging_p3bill.bq_minute_pooling_summary",
+   "staging_p3bill.bq_payment_adjustment_detail",
+   "staging_p3bill.bq_reward_balance_summary",
+   "staging_p3bill.bq_savings_detail",
+   "staging_p3bill.bq_service_plan",
+   "staging_p3bill.bq_summary_call_usage",
+   "staging_p3bill.bq_usage_discount",
+   "staging_p3bill.bq_usage_shr_summary",
+   "staging_p3bill.bq_wls_pend_bill_acct"
+  ],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_pi_othr_chrg_sec_sum": {
+  "views": [
+   "work_cust_bill.bq_wls_pi_othr_chrg_sec_sum_view"
+  ],
+  "sources": [
+   "staging_p3bill.bq_charge_credit_detail",
+   "staging_p3bill.bq_client_account_structure",
+   "staging_p3bill.bq_invoice",
+   "staging_p3bill.bq_invoice_client",
+   "staging_p3bill.bq_wls_pend_bill_acct"
+  ],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_pi_srv_pkg_feat_inv_sum": {
+  "views": [
+   "work_cust_bill.bq_wls_pi_srv_pkg_feat_inv_sum_view"
+  ],
+  "sources": [
+   "staging_p3bill.bq_client_account_structure",
+   "staging_p3bill.bq_invoice",
+   "staging_p3bill.bq_invoice_client",
+   "staging_p3bill.bq_invoice_service_pkg_feat",
+   "staging_p3bill.bq_wls_pend_bill_acct"
+  ],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_pi_value_add_sec_sum": {
+  "views": [
+   "work_cust_bill.bq_wls_pi_value_add_sec_sum_view"
+  ],
+  "sources": [
+   "staging_p3bill.bq_charge_credit_detail",
+   "staging_p3bill.bq_client_account_structure",
+   "staging_p3bill.bq_invoice",
+   "staging_p3bill.bq_invoice_client",
+   "staging_p3bill.bq_wls_pend_bill_acct"
+  ],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_pi_voice_srvc_sec_sum": {
+  "views": [
+   "work_cust_bill.bq_wls_pi_voice_srvc_sec_sum_view"
+  ],
+  "sources": [
+   "ent_cust_bill.bq_voice_srvc_ref",
+   "staging_p3bill.bq_client_account_structure",
+   "staging_p3bill.bq_invoice",
+   "staging_p3bill.bq_invoice_client",
+   "staging_p3bill.bq_summary_call_usage",
+   "staging_p3bill.bq_wls_pend_bill_acct"
+  ],
+  "unresolved": []
+ },
+ "ent_usage_unrated.bq_wls_subscr_invc_dtl": {
+  "views": [
+   "work_usage_unrated.bq_subscr_invc_view"
+  ],
+  "sources": [
+   "ent_cust_bill.bq_wls_pi_inv_sum"
+  ],
+  "unresolved": []
+ }
+}
