@@ -28,6 +28,9 @@ import os
 import re
 import subprocess
 import sys
+import urllib.error
+import urllib.parse
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -963,6 +966,7 @@ def cmd_apply(a):
     date = datetime.date.today().isoformat()
     helper = open(os.path.join(HERE, "templates", "bq_sync_helper.sh"), encoding="utf-8").read()
     plan, errors = [], []
+    auto_fixed = 0
     for ds, t in tables_of(cfg):
         sp = schema_path(cfg, ds, t)
         repo = json.load(open(sp, encoding="utf-8"))
@@ -972,9 +976,14 @@ def cmd_apply(a):
         label = final.get((ds, t, "(pipeline label)"), "").strip() or cfg["pipeline_label"]
         td_new = td if td and td != repo.get("description") else None
         if td_new:
-            errors += validate_text(kw, td_new, "%s.%s table" % (ds, t))
-            if format_description(kw, td_new) != td_new:
-                errors.append("%s.%s table: not formatted (run the format step and paste the result back)" % (ds, t))
+            fixed = format_description(kw, td_new)
+            if fixed != td_new:
+                auto_fixed += 1
+                td_new = fixed
+            if td_new == repo.get("description"):
+                td_new = None
+            else:
+                errors += validate_text(kw, td_new, "%s.%s table" % (ds, t))
         repo_cols = {f["name"]: f.get("description", "") for f in repo["schema"]["fields"]}
         cols = {}
         for (d2, t2, c), txt in final.items():
@@ -986,10 +995,13 @@ def cmd_apply(a):
             elif not txt:
                 errors.append("%s.%s.%s: Proposed value is empty" % (ds, t, c))
             elif txt != repo_cols[c]:
-                errors += validate_text("column", txt, "%s.%s.%s" % (ds, t, c))
-                if format_description("column", txt) != txt:
-                    errors.append("%s.%s.%s: not formatted (run the format step and paste the result back)" % (ds, t, c))
-                cols[c] = txt
+                fixed = format_description("column", txt)
+                if fixed != txt:
+                    auto_fixed += 1
+                    txt = fixed
+                if txt != repo_cols[c]:
+                    errors += validate_text("column", txt, "%s.%s.%s" % (ds, t, c))
+                    cols[c] = txt
         label_new = label if label != repo.get("labels", {}).get("pipeline") else None
         plan.append((ds, t, kind, sp, td_new, label_new, cols, [f["name"] for f in repo["schema"]["fields"]]))
     if errors:
@@ -997,6 +1009,8 @@ def cmd_apply(a):
         for e in errors:
             print("  -", e)
         sys.exit(1)
+    if auto_fixed:
+        print("Formatted %d descriptions on the way in (line breaks, prefix, spacing)." % auto_fixed)
     for ds, t, kind, sp, td_new, label_new, cols, order in plan:
         if td_new is None and label_new is None and not cols:
             print("no change", t)
@@ -1215,6 +1229,45 @@ def cmd_metadata(a):
     print("This reads the repo, so run it after apply. Open the TSV in Notepad, copy, paste at cell A1 of the tab.")
 
 
+# ----------------------------------------------------------------------------- reading the sheet directly
+def resolve_input(a):
+    """Sets a.input: the --input file, or the tab downloaded from --sheet (a Google Sheets tab URL)."""
+    sheet = getattr(a, "sheet", None)
+    if sheet:
+        m = re.search(r"/spreadsheets/d/([\w-]+)", sheet)
+        g = re.search(r"[#&?]gid=(\d+)", sheet)
+        if not m or not g:
+            sys.exit("--sheet needs the full URL of the tab (open the tab, copy the address bar; it has /d/<id> and gid=<number>).")
+        rc, tok, err = run(["gcloud", "auth", "print-access-token"])
+        tok = tok.strip()
+        if rc or not tok:
+            sys.exit("gcloud gave no token: %s\nRun: gcloud auth login --enable-gdrive-access" % err.strip()[:200])
+        api = "https://sheets.googleapis.com/v4/spreadsheets/" + m.group(1)
+
+        def get(url):
+            req = urllib.request.Request(url, headers={"Authorization": "Bearer " + tok})
+            try:
+                return json.loads(urllib.request.urlopen(req, timeout=120).read().decode("utf-8"))
+            except urllib.error.HTTPError as e:
+                sys.exit("Could not read the sheet (HTTP %d). If it is 401/403, run once:\n  gcloud auth login --enable-gdrive-access\n"
+                         "and make sure your account can open the sheet. Or download the tab as TSV and use --input.\n%s"
+                         % (e.code, e.read().decode("utf-8", "replace")[:300]))
+        meta = get(api + "?fields=sheets.properties(sheetId,title)")
+        title = next((x["properties"]["title"] for x in meta["sheets"] if str(x["properties"]["sheetId"]) == g.group(1)), None)
+        if title is None:
+            sys.exit("No tab with gid=%s in that sheet." % g.group(1))
+        vals = get(api + "/values/" + urllib.parse.quote("'%s'" % title.replace("'", "''"), safe="")
+                   + "?valueRenderOption=FORMATTED_VALUE&majorDimension=ROWS").get("values", [])
+        width = max((len(r) for r in vals), default=0)
+        data = "".join("\t".join(cell(c) for c in r + [""] * (width - len(r))) + "\r\n" for r in vals).encode("utf-8")
+        a.input = os.path.join(work_dir(a.product), "%s_from_sheet.tsv" % a.product)
+        with open(a.input, "wb") as fh:
+            fh.write(data)
+        print("Read tab '%s' (%d rows) from Google Sheets ->" % (title, len(vals)), a.input)
+    elif not getattr(a, "input", None):
+        sys.exit("Give --input <file.tsv> or --sheet <URL of the tab>.")
+
+
 # ----------------------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -1226,19 +1279,24 @@ def main():
         p.add_argument("--team", default="c360", help="team folder under products/ and work/ (default c360)")
         p.set_defaults(fn=fn)
         if name == "abbrs":
-            p.add_argument("--input", required=True, help="the reviewed sheet tab exported as TSV")
+            p.add_argument("--input", help="the reviewed sheet tab exported as TSV")
+            p.add_argument("--sheet", help="URL of the sheet tab, read directly (needs gcloud auth login --enable-gdrive-access)")
             p.add_argument("--accept-listed", action="store_true",
                            help="also confirm every listed abbreviation that has one clear meaning and no TDS answer")
         if name == "format":
-            p.add_argument("--input", required=True, help="the reviewed sheet tab exported as TSV")
+            p.add_argument("--input", help="the reviewed sheet tab exported as TSV")
+            p.add_argument("--sheet", help="URL of the sheet tab, read directly (needs gcloud auth login --enable-gdrive-access)")
         if name == "apply":
-            p.add_argument("--input", required=True, help="the reviewed sheet tab exported as TSV")
+            p.add_argument("--input", help="the reviewed sheet tab exported as TSV")
+            p.add_argument("--sheet", help="URL of the sheet tab, read directly (needs gcloud auth login --enable-gdrive-access)")
             p.add_argument("--dry-run", action="store_true")
             p.add_argument("--force", action="store_true")
             p.add_argument("--new-branch", action="store_true", help="create the branch from the current one")
     a = ap.parse_args()
     global TEAM
     TEAM = a.team
+    if hasattr(a, "sheet"):
+        resolve_input(a)
     a.fn(a)
 
 
