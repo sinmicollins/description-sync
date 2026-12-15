@@ -1,0 +1,94 @@
+{
+ "ent_cust_bill.bq_adjustment_reason_dim": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_prod_instnc_wls_billg_jrnl_dtl": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_adjmt_dtl": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_adjmt_rsn": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_bill_dtl": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_bill_subsc_dtl": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_chrg_dtl": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_coll_dtl": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_coll_stat": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_cycl_instnc": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_gl_split_rptg_dtl": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_inv_itm": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_ipdr_dtl": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_pend_adjmt_dtl": {
+  "views": [
+   "work_cust_bill.bq_pending_adjustment_view"
+  ],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_pymt_actv_dtl": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_pymt_dtl": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_rds_ar_jrnl": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ },
+ "ent_cust_bill.bq_wls_write_off_dtl": {
+  "views": [],
+  "sources": [],
+  "unresolved": []
+ }
+}
