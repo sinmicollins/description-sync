@@ -44,7 +44,7 @@ Everything is run by hand with the scripts and Google Sheets. An AI model (Claud
 | 7 | `python sync.py check --product p3bill` | Decodes every migration block as BigQuery would see it and compares it to `schema.json`; checks the rules, label, line endings and `bash -n`. Must say "no problems". | script |
 | 8 | you: `git diff`, commit, `gcloud builds submit` (build, deploys to dv), push, open PR (see Step 8) | | You |
 | 9 | `python sync.py verify --product p3bill` | After deploy: reads the raw live text in dv, qa and pr and compares to the repo. | script |
-| 10 | `python sync.py metadata --product p3bill` | Optional, after apply: writes the metadata TSV (one row per table and column) to paste into the data product sheet. | script |
+| 10 | `python sync.py metadata --product p3bill --sheet "<tab URL>"` | Optional: writes the metadata TSV (proposed values, one row per table and column) to paste into the data product sheet. | script |
 
 ### Folders by team
 Everything is grouped by team, then by data product: `products\<team>\<product>.json` and `work\<team>\<product>\`. Only the c360 team is set up (`products\c360\`, `work\c360\`). The team defaults to `c360`; for another team (for example b360) create `products\b360\` and add `--team b360` to every command. The file also holds `"team"`, which `validate` checks against the folder.
@@ -141,10 +141,10 @@ gcloud builds submit . --substitutions=_CUSTOM_TAG=p3bill-descriptions --config=
 - **What it does:** after deploy, reads the raw live text in dv, qa and pr and compares it to the repo.
 - **You should see:** "verify finished, live matches the repo in dv, qa and pr". Differences mean it is not deployed yet or something did not run. The console and Sheets show line breaks as spaces, but this check reads the real text.
 
-### Step 10 (optional): `python sync.py metadata --product <name>`
-- **What it does:** reads the product's `schema.json` files from the repo (run it after `apply`, so it holds the new text) and writes `work\c360\<name>\<name>_metadata.tsv` and `<name>_metadata_format.gs`. The layout matches the Metadata tab of the data product sheet: `Dataset, Table, Object Type, Level, Column, Data Type, Mode, Label, Description`. Each table has one `TABLE` row (Object Type `VIEW` for views, Label `pipeline: <label>`, the table description) followed by one `COLUMN` row per column.
+### Step 10 (optional): `python sync.py metadata --product <name> --sheet "<tab URL>"`
+- **What it does:** writes `work\c360\<name>\<name>_metadata.tsv` and `<name>_metadata_format.gs`, in the layout of the Metadata tab of the data product sheet: `Dataset, Table, Object Type, Level, Column, Data Type, Mode, Label, Description`. Each table has one `TABLE` row (Object Type `VIEW` for views, Label `pipeline: <label>`, the table description) followed by one `COLUMN` row per column (type and mode from `schema.json`).
+- **Which descriptions:** with `--sheet` (or `--input file.tsv`) it uses the **Proposed values** from the sheet, formatted as `apply` formats them, so it works before or after `apply`. Without either it reads the descriptions from the repo's `schema.json` files, which hold the proposed text only after `apply` has run. It prints which one it used ("Descriptions from: ...").
 - **You should see:** "Wrote ...\<name>_metadata.tsv (N rows incl header, M tables)". Open it in Notepad, copy, paste at cell A1 of a new tab, then run `formatMetadata` from the `.gs` file (Extensions > Apps Script) for the header colour, filter and blue table rows.
-- **It does not need BigQuery:** it only reads the repo, so it shows what you applied, not what is deployed.
 
 ### Sheet formatting (step 4)
 The script gives the header dark blue and bold, table rows light blue, and wraps text, freezes the header and turns the filter on. Two columns

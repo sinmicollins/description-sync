@@ -1195,18 +1195,22 @@ function formatMetadata() {
 """
 
 
-def metadata_rows(cfg):
+def metadata_rows(cfg, final=None):
+    """final = {(ds, table, column): proposed text} from the sheet; it replaces the repo text where given."""
+    final = final or {}
     rows = [METADATA_HEADER]
     for ds, t in sorted(tables_of(cfg), key=lambda x: (x[0], x[1])):
         d = json.load(open(schema_path(cfg, ds, t), encoding="utf-8"))
         kind = "VIEW" if is_view(t) else "TABLE"
-        label = d.get("labels", {}).get("pipeline")
-        rows.append([ds, t, kind, "TABLE", "", kind, "", "pipeline: %s" % label if label else "", d.get("description", "")])
+        label = cfg["pipeline_label"]  # the label this product gets, whether or not apply has run
+        rows.append([ds, t, kind, "TABLE", "", kind, "", "pipeline: %s" % label if label else "",
+                     format_description("view" if kind == "VIEW" else "table", final.get((ds, t, "(table description)"), "").strip()) or d.get("description", "")])
 
         def walk(fields, prefix):
             for f in fields:
                 name = prefix + f["name"]
-                rows.append([ds, t, kind, "COLUMN", name, f.get("type", ""), f.get("mode", "NULLABLE"), "", f.get("description", "")])
+                rows.append([ds, t, kind, "COLUMN", name, f.get("type", ""), f.get("mode", "NULLABLE"), "",
+                             format_description("column", final.get((ds, t, name), "").strip()) or f.get("description", "")])
                 walk(f.get("fields", []), name + ".")
         walk(d["schema"]["fields"], "")
     return rows
@@ -1215,7 +1219,9 @@ def metadata_rows(cfg):
 def cmd_metadata(a):
     """Run after apply: reads the repo's schema.json files and writes the metadata TSV for the data product sheet."""
     cfg = load_cfg(a.product)
-    rows = metadata_rows(cfg)
+    final = read_final(a.input) if getattr(a, "input", None) else None
+    print("Descriptions from:", "the sheet (proposed values)" if final else "the repo schema.json files (run after apply)")
+    rows = metadata_rows(cfg, final)
     wd = work_dir(a.product)
     out = os.path.join(wd, "%s_metadata.tsv" % a.product)
     with open(out, "w", encoding="utf-8", newline="") as fh:
@@ -1226,7 +1232,7 @@ def cmd_metadata(a):
     with open(gs, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(METADATA_GS.replace("__HEADER__", json.dumps(METADATA_HEADER)))
     print("Wrote", gs, "(header, filter, table rows in blue)")
-    print("This reads the repo, so run it after apply. Open the TSV in Notepad, copy, paste at cell A1 of the tab.")
+    print("Open the TSV in Notepad, copy, paste at cell A1 of the tab.")
 
 
 # ----------------------------------------------------------------------------- reading the sheet directly
@@ -1265,6 +1271,8 @@ def resolve_input(a):
             fh.write(data)
         print("Read tab '%s' (%d rows) from Google Sheets ->" % (title, len(vals)), a.input)
     elif not getattr(a, "input", None):
+        if a.cmd == "metadata":
+            return  # optional there: without it the repo text is used
         sys.exit("Give --input <file.tsv> or --sheet <URL of the tab>.")
 
 
@@ -1283,6 +1291,9 @@ def main():
             p.add_argument("--sheet", help="URL of the sheet tab, read directly (needs gcloud auth login --enable-gdrive-access)")
             p.add_argument("--accept-listed", action="store_true",
                            help="also confirm every listed abbreviation that has one clear meaning and no TDS answer")
+        if name == "metadata":
+            p.add_argument("--input", help="reviewed sheet tab as TSV: use its proposed values (optional)")
+            p.add_argument("--sheet", help="URL of the sheet tab: use its proposed values (optional)")
         if name == "format":
             p.add_argument("--input", help="the reviewed sheet tab exported as TSV")
             p.add_argument("--sheet", help="URL of the sheet tab, read directly (needs gcloud auth login --enable-gdrive-access)")
