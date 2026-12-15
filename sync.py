@@ -673,12 +673,27 @@ def cmd_sources(a):
         views = set()
         for d, x in txt.items():
             if re.search(r"int_table:\s*'?%s\.%s'?\s*$" % (ds, t), x, re.M):
-                m = re.search(r"work_view:\s*'?([\w]+)\.([\w]+)", x)
+                m = re.search(r"work_(?:view|table):\s*'?([\w]+)\.([\w]+)", x)
                 if m:
                     views.add((m.group(1), m.group(2)))
         out, unres = set(), set()
         for vds, vt in views:
             _trace(root, vds, vt, set(), out, unres)
+            if not out:  # the view's description names no source: read the view's own SQL
+                n = _find_work_obj(root, vds, vt)
+                mp = os.path.join(root, vds, n, "migration.sh") if n else ""
+                if mp and os.path.exists(mp):
+                    out |= set(re.findall(r"\b(staging_[a-z_0-9]+\.[a-z_0-9]+)", open(mp, encoding="utf-8", errors="ignore").read()))
+        if not views:  # loaded by a SQL script (cust_sql_file): the staging tables the script reads
+            for d, x in txt.items():
+                if re.search(r"int_table:\s*'?%s\.%s'?\s*$" % (ds, t), x, re.M) or \
+                        (t[3:] in os.path.basename(d) and "cust_sql_file" in x):
+                    for fn in re.findall(r"sql_filename_\d+:\s*'?([\w.-]+\.sql)", x):
+                        for dp, _, fs in os.walk(os.path.join(cfg["repo_path"], "pipelines")):
+                            if fn in fs:
+                                sql = open(os.path.join(dp, fn), encoding="utf-8", errors="ignore").read()
+                                out |= set(re.findall(r"\{work\}\.(staging_[a-z_0-9]+\.[a-z_0-9]+)", sql))
+                                break
         res[ds + "." + t] = {"views": sorted("%s.%s" % v for v in views), "sources": sorted(out), "unresolved": sorted(unres)}
         print("%s.%s: %d sources%s" % (ds, t, len(out), (" UNRESOLVED " + ", ".join(sorted(unres))) if unres else ""))
     json.dump(res, open(os.path.join(wd, "sources.json"), "w", encoding="utf-8"), indent=1)
