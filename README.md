@@ -42,7 +42,7 @@ Everything is run by hand with the scripts and Google Sheets. An AI model (Claud
 | 5c | `python sync.py abbrs --product p3bill --input reviewed.tsv --accept-listed` | Reads the meanings TDS wrote in the **Abbreviation meanings (TDS)** column and saves them as confirmed in `abbr_overrides` of the product file; `--accept-listed` also confirms the listed ones with one clear meaning. Run `flag` and `sheet` again afterwards. | script |
 | 6 | `python sync.py apply --product p3bill --sheet "<tab URL>"` | Reads the Proposed values straight from the sheet tab (or `--input file.tsv`), formats them, updates `schema.json` and appends one block per table to `migration.sh`. Use `--dry-run` first. You must already be on branch `feat-p3bill-metadata-descriptions` (create it from master yourself, see Step 6). Refuses text that breaks the rules below. | script |
 | 7 | `python sync.py check --product p3bill` | Decodes every migration block as BigQuery would see it and compares it to `schema.json`; checks the rules, label, line endings and `bash -n`. Must say "no problems". | script |
-| 8 | you: `git diff`, stage, commit, push, PR, deploy | | You |
+| 8 | you: `git diff`, commit, `gcloud builds submit` (build, deploys to dv), push, open PR (see Step 8) | | You |
 | 9 | `python sync.py verify --product p3bill` | After deploy: reads the raw live text in dv, qa and pr and compares to the repo. | script |
 | 10 | `python sync.py metadata --product p3bill` | Optional, after apply: writes the metadata TSV (one row per table and column) to paste into the data product sheet. | script |
 
@@ -123,8 +123,19 @@ Replace `p3bill` with your product name.
 - **What it does:** decodes every migration block the way BigQuery would, and compares it to `schema.json`. It also checks the text rules, the label, line endings and shell syntax.
 - **You should see:** "check finished, no problems". Any MISMATCH, BLANK, RULE, LABEL, MIXED or SYNTAX line is a real problem to fix before committing.
 
-### Step 8: you commit, push and deploy
-- **What it does:** nothing from the script. Review `git diff`, commit, push, open the PR, and deploy the same way as BILLE.
+### Step 8: you commit, build, push and open the PR
+- **What it does:** nothing from the script. The steps below are from the dsc-etl README ("Build and Deploy"). Run them in the dsc-etl repo, on your product branch.
+1. Review `git diff`, then `git add` the changed `schema.json` and `migration.sh` files and commit. The build only includes changes between your `HEAD` and `origin/master`, so the commit must exist first.
+2. Build, which also deploys to dv straight away (pick a short tag, for example `p3bill-descriptions`):
+
+```powershell
+gcloud builds submit . --substitutions=_CUSTOM_TAG=p3bill-descriptions --config=cloudbuild/build.yaml --project=cio-datahub-builder-dv-553d9b
+```
+
+3. Watch it in the console: https://console.cloud.google.com/cloud-build/builds?project=cio-datahub-builder-dv-553d9b . It must finish successfully.
+4. `git push` the branch and open the PR. The PR's `HEAD` must match the commit you built, so do not commit anything else after the build. If you do, build again. The PR deploys the same artifact to qa. Merging to master releases it to pr.
+- **If the PR build says "No URLs matched: gs://datahub-release-candidate-...<sha>.zip":** the dv build did not run, failed, or was built from a different commit than the PR's latest. Check `git rev-parse HEAD`, push, and build again.
+- **Then:** run Step 9 (`verify`) once the changes are deployed.
 
 ### Step 9: `python sync.py verify --product <name>`
 - **What it does:** after deploy, reads the raw live text in dv, qa and pr and compares it to the repo.
