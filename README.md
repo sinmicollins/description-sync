@@ -124,7 +124,7 @@ decide the colours and what TDS sees:
 | Column | Values | What it is for |
 |---|---|---|
 | **Proposed value origin** (J) | BigQuery (existing), Collibra (existing), AI generated (legacy job), AI generated (Knowledge Catalog), Written by team, AI generated (new draft) | Where the proposed text came from: one of our existing sources, text an AI model created, or text a person wrote. The script fills it; for a "needs a new description" row, pick it when you write the text. |
-| **Status** (K) | `TDS to confirm`, `Confirmed` | Dropdown. The script sets `TDS to confirm` for everything that was formed or written (AI generated text, text written by the team, the table "sourced from" sentence) and leaves rows copied from Collibra or BigQuery blank. When TDS agrees, change it to `Confirmed`. |
+| **Status** (K) | `TDS to confirm`, `Confirmed` | Dropdown. The script sets `TDS to confirm` for everything that was formed or written (AI generated text and text written by the team; the "sourced from" sentence alone does not need confirming, it is only explained in the Note) and leaves rows copied from Collibra or BigQuery blank. When TDS agrees, change it to `Confirmed`. |
 
 Colours follow Status: **yellow** = `TDS to confirm`, **green** = `Confirmed`, no colour = no review needed.
 The `.gs` script made by `sheet` sets all of this (header, wrap, freeze, filter, widths, the two colours,

@@ -583,7 +583,7 @@ def cmd_sheet(a):
             ctype = ctype if ctype not in ("No change", "Format change") else "Layout change to table description"
             note = (note + " " if note else "") + (
                 "The 'is sourced from' sentence lists the staging tables found by following the work views that load this table in cio-datahub-dsc-etl.")
-        t_status = STATUS_TODO if (d.get("text") or added_src or needs_new or status_for(t_origin)) else ""
+        t_status = STATUS_TODO if (d.get("text") or needs_new or status_for(t_origin)) else ""
         rows.append([item["dataset"], t, "(table description)", ctype, d.get("source", ""), "", "", cur_t, prop_t,
                      t_origin, t_status, "", "", note, "", ""])
         rows.append(["", "", "(pipeline label)", "Label change to " + cfg["pipeline_label"], "", "", "", "",
