@@ -11,29 +11,21 @@
   "text": "fr = french / from",
   "single": ""
  },
- "create": {
-  "text": "create = create",
-  "single": ""
- },
  "updt": {
   "text": "updt = update",
   "single": "update"
  },
- "type": {
-  "text": "type = ?",
-  "single": ""
- },
- "ln": {
-  "text": "ln = line",
-  "single": "line"
+ "itm": {
+  "text": "itm = item",
+  "single": "item"
  },
  "typ": {
   "text": "typ = type",
   "single": "type"
  },
- "itm": {
-  "text": "itm = item",
-  "single": "item"
+ "ln": {
+  "text": "ln = line",
+  "single": "line"
  },
  "en": {
   "text": "en = english",
@@ -47,14 +39,6 @@
   "text": "grp = group",
   "single": "group"
  },
- "sec": {
-  "text": "sec = second",
-  "single": "second"
- },
- "adjmt": {
-  "text": "adjmt = adjustment",
-  "single": "adjustment"
- },
  "ban": {
   "text": "ban = ?",
   "single": ""
@@ -63,17 +47,21 @@
   "text": "wls = wireless",
   "single": "wireless"
  },
- "adj": {
-  "text": "adj = adjust",
-  "single": "adjust"
+ "adjmt": {
+  "text": "adjmt = adjustment",
+  "single": "adjustment"
+ },
+ "sec": {
+  "text": "sec = second",
+  "single": "second"
  },
  "acc": {
   "text": "acc = access",
   "single": "access"
  },
- "billg": {
-  "text": "billg = billing",
-  "single": "billing"
+ "adj": {
+  "text": "adj = adjust",
+  "single": "adjust"
  },
  "cycl": {
   "text": "cycl = cycle",
@@ -82,6 +70,10 @@
  "yr": {
   "text": "yr = year",
   "single": "year"
+ },
+ "billg": {
+  "text": "billg = billing",
+  "single": "billing"
  },
  "mth": {
   "text": "mth = month",
@@ -103,21 +95,17 @@
   "text": "instnc = instance",
   "single": "instance"
  },
- "catlg": {
-  "text": "catlg = catalog",
-  "single": "catalog"
+ "pp": {
+  "text": "pp = price plan",
+  "single": "price plan"
  },
  "prim": {
   "text": "prim = primary",
   "single": "primary"
  },
- "pp": {
-  "text": "pp = price plan",
-  "single": "price plan"
- },
- "equip": {
-  "text": "equip = equip",
-  "single": ""
+ "catlg": {
+  "text": "catlg = catalog",
+  "single": "catalog"
  },
  "acct": {
   "text": "acct = account",
@@ -155,13 +143,13 @@
   "text": "inv = ?",
   "single": ""
  },
- "tot": {
-  "text": "tot = total",
-  "single": "total"
- },
  "chrg": {
   "text": "chrg = charge",
   "single": "charge"
+ },
+ "tot": {
+  "text": "tot = total",
+  "single": "total"
  },
  "prc": {
   "text": "prc = price",
@@ -183,13 +171,13 @@
   "text": "qst = ?",
   "single": ""
  },
- "oth": {
-  "text": "oth = other",
-  "single": "other"
- },
  "cr": {
   "text": "cr = credit",
   "single": "credit"
+ },
+ "oth": {
+  "text": "oth = other",
+  "single": "other"
  },
  "val": {
   "text": "val = value",
@@ -217,10 +205,6 @@
  },
  "ld": {
   "text": "ld = ld / long distance",
-  "single": ""
- },
- "avail": {
-  "text": "avail = avail",
   "single": ""
  },
  "qty": {
@@ -259,13 +243,13 @@
   "text": "incl = include",
   "single": "include"
  },
- "ptt": {
-  "text": "ptt = ?",
-  "single": ""
- },
  "priv": {
   "text": "priv = private",
   "single": "private"
+ },
+ "ptt": {
+  "text": "ptt = ?",
+  "single": ""
  },
  "dom": {
   "text": "dom = ?",
@@ -283,10 +267,6 @@
   "text": "saf = ?",
   "single": ""
  },
- "saving": {
-  "text": "saving = ?",
-  "single": ""
- },
  "chg": {
   "text": "chg = ?",
   "single": ""
@@ -295,13 +275,13 @@
   "text": "mb = manitoba / megabyte",
   "single": ""
  },
- "us": {
-  "text": "us = united states",
-  "single": "united states"
- },
  "rm": {
   "text": "rm = room",
   "single": "room"
+ },
+ "us": {
+  "text": "us = united states",
+  "single": "united states"
  },
  "na": {
   "text": "na = north america",
@@ -399,13 +379,13 @@
   "text": "suprs = ?",
   "single": ""
  },
- "str": {
-  "text": "str = string",
-  "single": "string"
- },
  "resrc": {
   "text": "resrc = resource",
   "single": "resource"
+ },
+ "str": {
+  "text": "str = string",
+  "single": "string"
  },
  "dtl": {
   "text": "dtl = detail",

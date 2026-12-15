@@ -476,7 +476,7 @@ def pick_candidate(cands, name, level, kind, overrides, min_score=70):
     return first if first else (None, [])
 
 
-def find_abbrs(ex, abbr, ov):
+def find_abbrs(ex, abbr, ov, ignore=()):
     """Every abbreviation in the table and column names (ordinary words and the ones TDS already
     confirmed in abbr_overrides left out), with the meaning(s) the shared table gives, for TDS to
     confirm. Returns {token: {"text": "cust = customer", "single": "customer" or ""}}; 'single' is set
@@ -496,9 +496,15 @@ def find_abbrs(ex, abbr, ov):
             cc = [x["text"] for x in ex["sources"]["columns"].get(key + "." + c["name"], [])]
             add(c["name"], [c["description"]] + cc)
     out = {}
+    expansions = {w.lower() for ws in abbr.values() for w in ws if " " not in w}  # full words the shared table spells out
+    ignore = {x.lower() for x in ignore}
     for tok in use:
-        if (ov.get(tok) or {}).get("confirmed"):
+        if (ov.get(tok) or {}).get("confirmed") or tok in ignore:
             continue
+        if len(tok) >= 4 and tok in expansions and tok not in abbr:
+            continue
+        if len(tok) >= 5 and tok not in abbr and any(w.startswith(tok) for w in expansions):
+            continue  # saving (savings): the shared table spells the word out  # type, create, line, item: the shared table spells these out, so they are words, not abbreviations
         words = sorted(abbr.get(tok, []))
         if not words and len(tok) >= 4 and any(
                 re.search(r"\b%s\b" % re.escape(tok), t or "", re.I) for t in texts[tok]):
@@ -512,6 +518,8 @@ def find_abbrs(ex, abbr, ov):
             else:
                 groups.append([w])
         shown = [min(g, key=len) for g in groups]
+        if shown == [tok] and len(tok) >= 4:
+            continue  # the shared table only maps the word to itself (create = create): it is a word
         if shown == [tok] and len(tok) >= 3 and any(re.search(r"\b%s\b" % re.escape(tok), t or "") for t in texts[tok]):
             continue  # the shared table only maps the word to itself and the descriptions use it as a word (air, data, plan)
         out[tok] = {"text": "%s = %s" % (tok, " / ".join(shown) if shown else "?"),
@@ -602,7 +610,7 @@ def cmd_flag(a):
             flags.append({"level": "COLUMN", "dataset": item["dataset"], "table": item["table"], "column": c["name"],
                           "current": cur, "reasons": rs, "candidates": cands})
     json.dump(flags, open(os.path.join(wd, "flags.json"), "w", encoding="utf-8"), indent=1)
-    unclear = find_abbrs(ex, abbr, cfg.get("abbr_overrides") or {}) if abbr else {}
+    unclear = find_abbrs(ex, abbr, cfg.get("abbr_overrides") or {}, cfg.get("abbr_ignore") or []) if abbr else {}
     json.dump(unclear, open(os.path.join(wd, "abbrs.json"), "w", encoding="utf-8"), indent=1)
     print("%d abbreviations listed on the sheet for TDS to confirm (%d with one clear meaning, %d unclear)" % (
         len(unclear), sum(1 for v in unclear.values() if v["single"]), sum(1 for v in unclear.values() if not v["single"])))
@@ -695,6 +703,7 @@ def cmd_sheet(a):
     ov = cfg.get("abbr_overrides") or {}
     ab_p = os.path.join(wd, "abbrs.json")
     unclear = json.load(open(ab_p, encoding="utf-8")) if os.path.exists(ab_p) else {}
+    open_toks = {k for k, v in unclear.items() if not v["single"]}  # several meanings or none: TDS must answer
     rows = [SHEET_HEADER]
     for key, item in ex["tables"].items():
         t = item["table"]
@@ -736,6 +745,10 @@ def cmd_sheet(a):
         if ap:
             t_status = STATUS_TODO
             note = (note + " " if note else "") + "Check the abbreviations: " + "; ".join(ap) + "."
+        t_open = sorted(set(t.lower().split("_")) & open_toks)
+        if t_open and prop_t:
+            t_status = STATUS_TODO
+            note = (note + " " if note else "") + "Abbreviation not confirmed yet: " + ", ".join(t_open) + "."
         names = [t] + [c["name"] for c in item["repo"]["columns"]]
         t_abbrs = [unclear[x]["text"] for x in sorted({x for nm in names for x in nm.lower().split("_")} & set(unclear))]
         rows.append([item["dataset"], t, "(table description)", ctype, t_src, "", "", cur_t, prop_t,
@@ -773,6 +786,10 @@ def cmd_sheet(a):
             if ap:
                 status = STATUS_TODO
                 cnote = (cnote + " " if cnote else "") + "Check the abbreviations: " + "; ".join(ap) + "."
+            c_open = sorted(set(n.lower().split("_")) & open_toks)
+            if c_open and prop:
+                status = STATUS_TODO
+                cnote = (cnote + " " if cnote else "") + "Abbreviation not confirmed yet: " + ", ".join(c_open) + "."
             c_abbrs = [unclear[x]["text"] for x in sorted(set(n.lower().split("_")) & set(unclear))]
             rows.append(["", "", n, ct, src, cur_score, score, cur, prop, origin, status, "", "", cnote,
                          "\n".join(c_abbrs), "", "", ""])
@@ -1134,12 +1151,76 @@ def cmd_verify(a):
     sys.exit(1 if bad else 0)
 
 
+# ----------------------------------------------------------------------------- metadata (after apply)
+METADATA_HEADER = ["Dataset", "Table", "Object Type", "Level", "Column", "Data Type", "Mode", "Label", "Description"]
+METADATA_GS = r"""// Formats the metadata tab. Generated by `python sync.py metadata`.
+// How to use: paste the TSV into cell A1 of the tab, then Extensions > Apps Script, paste this file,
+// save, pick formatMetadata and click Run.
+function formatMetadata() {
+  var sh = SpreadsheetApp.getActiveSheet();
+  var HEADER = __HEADER__;
+  var first = sh.getRange(1, 1, 1, HEADER.length).getValues()[0];
+  if (first.join("|") !== HEADER.join("|")) {
+    SpreadsheetApp.getUi().alert("Row 1 does not match the metadata header. Paste the TSV at cell A1 first.");
+    return;
+  }
+  var last = sh.getLastRow(), cols = HEADER.length;
+  sh.setConditionalFormatRules([]);
+  sh.getRange(1, 1, 1, cols).setBackground("#1F3B6E").setFontColor("#FFFFFF").setFontWeight("bold");
+  sh.setFrozenRows(1);
+  var body = sh.getRange(2, 1, Math.max(last - 1, 1), cols);
+  body.setVerticalAlignment("top");
+  sh.getRange(2, cols, Math.max(last - 1, 1), 1).setWrap(true);
+  sh.setColumnWidth(cols, 500);
+  sh.setConditionalFormatRules([SpreadsheetApp.newConditionalFormatRule()
+    .whenFormulaSatisfied('=$D2="TABLE"').setBackground("#C6E0F9").setBold(true).setRanges([body]).build()]);
+  if (sh.getFilter()) sh.getFilter().remove();
+  sh.getRange(1, 1, last, cols).createFilter();
+  SpreadsheetApp.getUi().alert("Formatted.");
+}
+"""
+
+
+def metadata_rows(cfg):
+    rows = [METADATA_HEADER]
+    for ds, t in sorted(tables_of(cfg), key=lambda x: (x[0], x[1])):
+        d = json.load(open(schema_path(cfg, ds, t), encoding="utf-8"))
+        kind = "VIEW" if is_view(t) else "TABLE"
+        label = d.get("labels", {}).get("pipeline")
+        rows.append([ds, t, kind, "TABLE", "", kind, "", "pipeline: %s" % label if label else "", d.get("description", "")])
+
+        def walk(fields, prefix):
+            for f in fields:
+                name = prefix + f["name"]
+                rows.append([ds, t, kind, "COLUMN", name, f.get("type", ""), f.get("mode", "NULLABLE"), "", f.get("description", "")])
+                walk(f.get("fields", []), name + ".")
+        walk(d["schema"]["fields"], "")
+    return rows
+
+
+def cmd_metadata(a):
+    """Run after apply: reads the repo's schema.json files and writes the metadata TSV for the data product sheet."""
+    cfg = load_cfg(a.product)
+    rows = metadata_rows(cfg)
+    wd = work_dir(a.product)
+    out = os.path.join(wd, "%s_metadata.tsv" % a.product)
+    with open(out, "w", encoding="utf-8", newline="") as fh:
+        for r in rows:
+            fh.write("\t".join(cell(c) for c in r) + "\r\n")
+    print("Wrote", out, "(%d rows incl header, %d tables)" % (len(rows), len(cfg["tables"])))
+    gs = os.path.join(wd, "%s_metadata_format.gs" % a.product)
+    with open(gs, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(METADATA_GS.replace("__HEADER__", json.dumps(METADATA_HEADER)))
+    print("Wrote", gs, "(header, filter, table rows in blue)")
+    print("This reads the repo, so run it after apply. Open the TSV in Notepad, copy, paste at cell A1 of the tab.")
+
+
 # ----------------------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name, fn in (("validate", cmd_validate), ("extract", cmd_extract), ("abbrs", cmd_abbrs), ("format", cmd_format), ("flag", cmd_flag), ("sheet", cmd_sheet),
-                     ("apply", cmd_apply), ("check", cmd_check), ("verify", cmd_verify), ("sources", cmd_sources)):
+                     ("apply", cmd_apply), ("check", cmd_check), ("verify", cmd_verify), ("sources", cmd_sources), ("metadata", cmd_metadata)):
         p = sub.add_parser(name)
         p.add_argument("--product", required=True, help="short name, e.g. p3bill")
         p.add_argument("--team", default="c360", help="team folder under products/ and work/ (default c360)")

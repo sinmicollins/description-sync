@@ -1,0 +1,986 @@
+Dataset	Table	Object Type	Level	Column	Data Type	Mode	Label	Description
+ent_cust_bill	bq_data_srvc_ref	TABLE	TABLE		TABLE		pipeline: billing	bq_data_srvc_ref
+ent_cust_bill	bq_data_srvc_ref	TABLE	COLUMN	data_srvc_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_data_srvc_ref	TABLE	COLUMN	data_srvc_txt	STRING	REQUIRED		
+ent_cust_bill	bq_data_srvc_ref	TABLE	COLUMN	data_srvc_fr_txt	STRING	NULLABLE		
+ent_cust_bill	bq_data_srvc_ref	TABLE	COLUMN	create_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was created in datahub.
+ent_cust_bill	bq_data_srvc_ref	TABLE	COLUMN	create_user_id	STRING	REQUIRED		Audit column: Identifier for the user that created the record in datahub.
+ent_cust_bill	bq_data_srvc_ref	TABLE	COLUMN	last_updt_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was last updated in datahub.
+ent_cust_bill	bq_data_srvc_ref	TABLE	COLUMN	last_updt_user_id	STRING	REQUIRED		Audit column: Identifier for the user that updated the record in datahub.
+ent_cust_bill	bq_line_item_type_ref	TABLE	TABLE		TABLE		pipeline: billing	bq_line_item_type_ref
+ent_cust_bill	bq_line_item_type_ref	TABLE	COLUMN	ln_itm_typ_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_line_item_type_ref	TABLE	COLUMN	ln_itm_typ_cd	STRING	REQUIRED		
+ent_cust_bill	bq_line_item_type_ref	TABLE	COLUMN	ln_itm_typ_en_desc	STRING	NULLABLE		
+ent_cust_bill	bq_line_item_type_ref	TABLE	COLUMN	ln_itm_typ_fr_desc	STRING	NULLABLE		
+ent_cust_bill	bq_line_item_type_ref	TABLE	COLUMN	ln_itm_typ_grp_cd	STRING	REQUIRED		
+ent_cust_bill	bq_line_item_type_ref	TABLE	COLUMN	ln_itm_typ_grp_en_desc	STRING	NULLABLE		
+ent_cust_bill	bq_line_item_type_ref	TABLE	COLUMN	ln_itm_typ_grp_fr_desc	STRING	NULLABLE		
+ent_cust_bill	bq_line_item_type_ref	TABLE	COLUMN	create_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was created in datahub.
+ent_cust_bill	bq_line_item_type_ref	TABLE	COLUMN	create_user_id	STRING	REQUIRED		Audit column: Identifier for the user that created the record in datahub.
+ent_cust_bill	bq_line_item_type_ref	TABLE	COLUMN	last_updt_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was last updated in datahub.
+ent_cust_bill	bq_line_item_type_ref	TABLE	COLUMN	last_updt_user_id	STRING	REQUIRED		Audit column: Identifier for the user that updated the record in datahub.
+ent_cust_bill	bq_voice_srvc_ref	TABLE	TABLE		TABLE		pipeline: billing	bq_voice_srvc_ref
+ent_cust_bill	bq_voice_srvc_ref	TABLE	COLUMN	voice_srvc_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_voice_srvc_ref	TABLE	COLUMN	voice_srvc_txt	STRING	REQUIRED		
+ent_cust_bill	bq_voice_srvc_ref	TABLE	COLUMN	voice_srvc_fr_txt	STRING	NULLABLE		
+ent_cust_bill	bq_voice_srvc_ref	TABLE	COLUMN	create_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was created in datahub.
+ent_cust_bill	bq_voice_srvc_ref	TABLE	COLUMN	create_user_id	STRING	REQUIRED		Audit column: Identifier for the user that created the record in datahub.
+ent_cust_bill	bq_voice_srvc_ref	TABLE	COLUMN	last_updt_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was last updated in datahub.
+ent_cust_bill	bq_voice_srvc_ref	TABLE	COLUMN	last_updt_user_id	STRING	REQUIRED		Audit column: Identifier for the user that updated the record in datahub.
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	TABLE		TABLE		pipeline: billing	bq_wls_ban_adjmt_sec_sum
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	bill_acc_wls_adj_sec_sum_dt	DATE	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	billg_cycl_yr_num	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	billg_cycl_mth_num	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	billg_cycl_cd	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	bill_acc_wls_adj_sec_sum_dt_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	billing_cycle_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	cust_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	bacct_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	prod_instnc_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	prim_pp_catlg_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	equip_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	cust_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	billg_acct_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	subscription_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	subscriber_phone_num	STRING	NULLABLE		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	product_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	invoice_dt	DATE	NULLABLE		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	bill_period_start_dt	DATE	NULLABLE		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	bill_period_end_dt	DATE	NULLABLE		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	invoice_due_dt	DATE	NULLABLE		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	bill_document_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	src_clnt_acct_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	src_billg_acct_num	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	src_invc_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	src_clnt_struct_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	src_feat_cd	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	adjmt_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	adjmt_txt	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	adjmt_ind	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	adjmt_dt	DATE	NULLABLE		
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	create_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was created in datahub.
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	create_user_id	STRING	REQUIRED		Audit column: Identifier for the user that created the record in datahub.
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	last_updt_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was last updated in datahub.
+ent_cust_bill	bq_wls_ban_adjmt_sec_sum	TABLE	COLUMN	last_updt_user_id	STRING	REQUIRED		Audit column: Identifier for the user that updated the record in datahub.
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	TABLE		TABLE		pipeline: billing	bq_wls_ban_inv_sum
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	bill_acct_wls_inv_sum_dt	DATE	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	src_clnt_struct_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	billg_cycl_yr_num	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	billg_cycl_mth_num	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	billg_cycl_cd	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	wls_ban_inv_sum_dt_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	billing_cycle_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	cust_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	cust_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	bacct_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	billing_account_num	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	bill_document_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	src_clnt_acct_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	src_billg_acct_num	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	src_invc_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_invc_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_prc_plan_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_tax_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_hst_tax_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_pst_tax_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_gst_tax_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_qst_tax_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_roam_tax_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_oth_chrg_cr_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_val_add_srvc_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_val_add_srvc_disc_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ntwk_acc_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_data_srvc_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_vc_srvc_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_roam_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_lcl_airtime_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_pgr_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	air_avail_pool_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	air_avail_pool_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	air_usg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	air_usg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	air_contrib_pool_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	air_contrib_pool_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	air_bfr_pool_ovr_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	air_bfr_pool_ovr_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	air_bfr_pool_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	air_actl_ovr_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	air_actl_ovr_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	air_actl_ovr_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	air_saved_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	air_saved_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	air_saved_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_air_avail_pool_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_air_avail_pool_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_air_usg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_air_usg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_air_contrib_pool_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_air_contrib_pool_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_air_bfr_pool_ovr_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_air_bfr_pool_ovr_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_air_bfr_pool_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_air_actl_ovr_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_air_actl_ovr_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_air_actl_ovr_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_air_saved_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_air_saved_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_air_saved_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_avail_pool_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_avail_pool_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_usg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_usg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_contrib_pool_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_contrib_pool_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_bfr_pool_ovr_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_bfr_pool_ovr_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_bfr_pool_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_actl_ovr_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_actl_ovr_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_actl_ovr_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_saved_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_saved_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_saved_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ld_avail_pool_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ld_avail_pool_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ld_usg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ld_usg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ld_contrib_pool_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ld_contrib_pool_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ld_bfr_pool_ovr_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ld_bfr_pool_ovr_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ld_bfr_pool_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ld_actl_ovr_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ld_actl_ovr_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ld_actl_ovr_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ld_saved_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ld_saved_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ld_saved_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ph_air_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ph_air_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ph_air_free_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ph_air_free_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ph_air_incl_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ph_air_incl_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ph_air_chrg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ph_air_chrg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ph_air_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_priv_air_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_priv_air_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_priv_air_free_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_priv_air_free_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_priv_air_incl_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_priv_air_incl_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_priv_air_chrg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_priv_air_chrg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_priv_air_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_air_less_incl_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_dom_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_dom_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_dom_free_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_dom_free_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_dom_incl_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_dom_incl_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_dom_chrg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_dom_chrg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_dom_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_usintl_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_usintl_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_usintl_free_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_usintl_free_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_usintl_incl_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_usintl_incl_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_usintl_chrg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_usintl_chrg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_ld_usintl_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_priv_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_priv_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_priv_free_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_priv_free_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_priv_incl_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_priv_incl_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_priv_chrg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_priv_chrg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_priv_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_roam_ph_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_roam_ph_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_roam_ph_ld_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_roam_ph_ld_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_roam_ph_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_roam_ph_ld_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_roam_ph_surchrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_roam_ph_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ptt_priv_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ptt_priv_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ptt_priv_ld_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ptt_priv_ld_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ptt_priv_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ptt_priv_ld_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ptt_priv_surchrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	roam_ptt_priv_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_saf_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_saf_chrg_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_911_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_911_chrg_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_non_tax_adjmt_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_tax_adjmt_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	tot_adjmt_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	air_usg_disc_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	disc_saving_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	srvc_plan_disc_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_usg_disc_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_grp_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_grp_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_grp_chg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_grp_chg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_grp_free_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_grp_free_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_grp_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_grp_incl_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ld_ptt_grp_incl_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_grp_air_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_grp_air_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_grp_air_chg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_grp_air_chg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_grp_air_free_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_grp_air_free_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_grp_air_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_grp_air_incl_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	ptt_grp_air_incl_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	dshr_usg_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	dshr_contrib_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	dshr_post_ovr_chg_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	dshr_acct_tot_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	dshr_post_ovr_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	dshr_ovr_unit_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_us_dshr_usg_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_us_dshr_contrib_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_us_dshr_postovr_chg_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_us_dshr_acct_tot_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_us_dshr_post_ovr_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_us_dshr_ovr_unit_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_na_dshr_usg_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_na_dshr_contrib_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_na_dshr_postovr_chg_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_na_dshr_acct_tot_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_na_dshr_post_ovr_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_na_dshr_ovr_unit_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_int_dshr_usg_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_int_dshr_contrib_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_int_dshr_postovr_chg_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_int_dshr_acct_tot_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_int_dshr_post_ovr_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	rm_int_dshr_ovr_unit_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	invc_due_dt	DATE	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	bill_srvc_instnc_cnt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	create_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was created in datahub.
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	create_user_id	STRING	REQUIRED		Audit column: Identifier for the user that created the record in datahub.
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	last_updt_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was last updated in datahub.
+ent_cust_bill	bq_wls_ban_inv_sum	TABLE	COLUMN	last_updt_user_id	STRING	REQUIRED		Audit column: Identifier for the user that updated the record in datahub.
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	TABLE		TABLE		pipeline: billing	bq_wls_ban_othr_chrg_sec_sum
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	bill_acct_othr_sec_sum_dt	DATE	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	billg_cycl_yr_num	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	billg_cycl_mth_num	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	billg_cycl_cd	STRING	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	wls_ban_othr_sec_sum_dt_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	billing_cycle_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	cust_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	cust_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	bacct_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	billing_account_num	STRING	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	service_feature_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	src_clnt_acct_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	src_billg_acct_num	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	src_invc_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	src_clnt_struct_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	src_feat_cd	STRING	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	othr_chrg_cr_qty	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	othr_chrg_cr_amt	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	othr_chrg_cr_txt	STRING	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	othr_chrg_cr_start_dt	DATE	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	othr_chrg_cr_end_dt	DATE	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	proratd_ind	STRING	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	disc_ind	STRING	NULLABLE		
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	create_ts	TIMESTAMP	NULLABLE		Audit column: Date and time when record was created in datahub.
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	create_user_id	STRING	NULLABLE		Audit column: Identifier for the user that created the record in datahub.
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	last_updt_ts	TIMESTAMP	NULLABLE		Audit column: Date and time when record was last updated in datahub.
+ent_cust_bill	bq_wls_ban_othr_chrg_sec_sum	TABLE	COLUMN	last_updt_user_id	STRING	NULLABLE		Audit column: Identifier for the user that updated the record in datahub.
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	TABLE		TABLE		pipeline: billing	bq_wls_pi_adjmt_sec_sum
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	prod_inst_adjmt_sec_sum_dt	DATE	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	billg_cycl_yr_num	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	billg_cycl_mth_num	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	billg_cycl_cd	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	wls_pi_adjmt_sec_sum_dt_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	billing_cycle_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	cust_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	cust_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	bacct_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	billing_account_num	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	prod_instnc_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	prod_instnc_id	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	prim_pp_catlg_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	prim_pp_catlg_cd	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	secndry_pp_catlg_cd	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	equip_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	prod_equip_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	bill_document_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	src_clnt_acct_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	src_billg_acct_num	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	src_subscn_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	src_subscr_ph_num	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	src_prod_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	src_srvc_pkg_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	src_feat_cd	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	src_invc_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	src_clnt_struct_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	adjmt_amt	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	adjmt_txt	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	adjmt_ind	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	adjmt_dt	DATE	NULLABLE		
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	create_ts	TIMESTAMP	NULLABLE		Audit column: Date and time when record was created in datahub.
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	create_user_id	STRING	NULLABLE		Audit column: Identifier for the user that created the record in datahub.
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	last_updt_ts	TIMESTAMP	NULLABLE		Audit column: Date and time when record was last updated in datahub.
+ent_cust_bill	bq_wls_pi_adjmt_sec_sum	TABLE	COLUMN	last_updt_user_id	STRING	NULLABLE		Audit column: Identifier for the user that updated the record in datahub.
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	TABLE		TABLE		pipeline: billing	bq_wls_pi_data_srvc_sec_sum
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	prod_inst_data_sec_sum_dt	DATE	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	billg_cycl_yr_num	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	billg_cycl_mth_num	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	billg_cycl_cd	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	prod_inst_data_sec_sum_dt_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	billing_cycle_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	cust_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	bacct_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	prod_instnc_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	prim_pp_catlg_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	equip_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	cust_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	billg_acct_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	prc_plan_cd	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	prod_equip_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	data_srvc_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	prod_instnc_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	src_clnt_acct_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	src_billg_acct_num	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	src_subscn_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	src_subscr_ph_num	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	src_prod_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	src_srvc_pkg_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	src_invc_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	src_clnt_struct_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	data_srvc_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	data_srvc_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	create_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was created in datahub.
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	create_user_id	STRING	REQUIRED		Audit column: Identifier for the user that created the record in datahub.
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	last_updt_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was last updated in datahub.
+ent_cust_bill	bq_wls_pi_data_srvc_sec_sum	TABLE	COLUMN	last_updt_user_id	STRING	REQUIRED		Audit column: Identifier for the user that updated the record in datahub.
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	TABLE		TABLE		pipeline: billing	Wireless Product Instance Invoice Summary - Contains aggregated billing and usage metrics for wireless product instances
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	prod_inst_wls_inv_sum_dt	DATE	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	src_clnt_struct_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	billg_cycl_yr_num	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	billg_cycl_mth_num	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	billg_cycl_cd	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	wls_pi_inv_sum_dt_key	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	billing_cycle_key	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	cust_key	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	cust_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	bacct_key	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	billing_account_num	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	prod_instnc_key	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	prod_instnc_id	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	prim_pp_catlg_key	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	prim_pp_catlg_cd	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	secndry_pp_catlg_cd	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	equip_key	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	prod_equip_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	bill_document_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	src_clnt_acct_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	src_billg_acct_num	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	src_subscn_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	src_subscr_ph_num	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	src_prod_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	src_srvc_pkg_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	src_prc_plan_cd	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	src_invc_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	base_prcplan_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_hst_tax_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_pst_tax_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_gst_tax_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_qst_tax_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_roam_tax_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_tax_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_oth_chrg_cr_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_val_added_srvc_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_val_added_srvc_disc_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ntwk_acc_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_data_srvc_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_vc_srvc_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ph_air_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ph_air_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ph_air_free_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ph_air_free_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ph_air_chrg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ph_air_chrg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ph_air_incl_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ph_air_incl_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ph_air_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_priv_air_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_priv_air_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_priv_air_free_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_priv_air_free_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_priv_air_incl_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_priv_air_incl_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_priv_air_chrg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_priv_air_chrg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_priv_air_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_air_less_incl_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_lcl_airtime_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_dom_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_dom_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_dom_free_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_dom_free_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_dom_incl_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_dom_incl_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_dom_chrg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_dom_chrg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_dom_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_usintl_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_usintl_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_usintl_free_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_usintl_free_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_usintl_incl_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_usintl_incl_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_usintl_chrg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_usintl_chrg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_usintl_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_priv_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_priv_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_priv_free_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_priv_free_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_priv_incl_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_priv_incl_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_priv_chrg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_priv_chrg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_priv_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_ld_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_roam_ph_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_roam_ph_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_roam_ph_ld_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_roam_ph_ld_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_roam_ph_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_roam_ph_ld_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_roam_ph_surchrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_roam_ph_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ptt_priv_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ptt_priv_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ptt_priv_ld_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ptt_priv_ld_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ptt_priv_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ptt_priv_ld_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ptt_priv_surchrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ptt_priv_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_roam_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	air_avail_pool_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	air_avail_pool_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	air_usg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	air_usg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	air_contrib_pool_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	air_contrib_pool_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	air_bfr_pool_ovr_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	air_bfr_pool_ovr_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	air_bfr_pool_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	air_actl_ovr_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	air_actl_ovr_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	air_actl_ovr_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	air_saved_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	air_saved_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	air_saved_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_air_avail_pool_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_air_avail_pool_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_air_usg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_air_usg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_air_contrib_pool_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_air_contrib_pool_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_air_bfr_pool_ovr_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_air_bfr_pool_ovr_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_air_bfr_pool_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_air_actl_ovr_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_air_actl_ovr_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_air_actl_ovr_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_air_saved_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_air_saved_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_air_saved_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_avail_pool_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_avail_pool_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_usg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_usg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_contrib_pool_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_contrib_pool_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_bfr_pool_ovr_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_bfr_pool_ovr_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_bfr_pool_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_actl_ovr_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_actl_ovr_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_actl_ovr_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_saved_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_saved_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_saved_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ld_avail_pool_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ld_avail_pool_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ld_usg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ld_usg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ld_contrib_pool_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ld_contrib_pool_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ld_bfr_pool_ovr_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ld_bfr_pool_ovr_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ld_bfr_pool_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ld_actl_ovr_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ld_actl_ovr_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ld_actl_ovr_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ld_saved_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ld_saved_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	roam_ld_saved_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_pgr_msg_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_pgr_incl_msg_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_pgr_chrg_msg_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_pgr_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_saf_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_saf_chrg_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_911_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_911_chrg_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_non_tax_adjmt_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_tax_adjmt_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_adjmt_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	reward_acct_contrib_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	reward_acct_bal_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	air_usg_disc_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	disc_saving_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	srvc_plan_disc_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_grp_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_usg_disc_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_grp_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_grp_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_grp_chg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_grp_chg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_grp_free_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_grp_free_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_grp_incl_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ld_ptt_grp_incl_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_grp_air_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_grp_air_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_grp_air_chg_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_grp_air_chg_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_grp_air_free_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_grp_air_free_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_grp_air_incl_sec_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_grp_air_incl_min_qty	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	ptt_grp_air_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	dshr_usg_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	dshr_contrib_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	dshr_post_ovr_chg_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	dshr_acct_tot_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	dshr_post_ovr_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	dshr_ovr_unit_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_us_dshr_usg_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_us_dshr_contrib_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_us_dshr_postovr_chg_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_us_dshr_acct_tot_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_us_dshr_post_ovr_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_us_dshr_ovr_unit_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_na_dshr_usg_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_na_dshr_contrib_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_na_dshr_postovr_chg_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_na_dshr_acct_tot_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_na_dshr_post_ovr_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_na_dshr_ovr_unit_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_int_dshr_usg_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_int_dshr_contrib_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_int_dshr_postovr_chg_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_int_dshr_acct_tot_mb_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_int_dshr_post_ovr_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	rm_int_dshr_ovr_unit_chg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_invc_chrg_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_easy_pymt_amt	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_pooling_ovr_undr_amt	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	us_intl_roam_min_qty	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_intl_roam_tax_amt	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	peak_ph_min_qty	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	wkend_ph_min_qty	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	evening_ph_min_qty	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_billd_before_tax_amt	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_billd_after_tax_amt	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_data_usg_kb_qty	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_data_dnload_amt	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	tot_data_roam_chrg_amt	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	create_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was created in datahub.
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	create_user_id	STRING	REQUIRED		Audit column: Identifier for the user that created the record in datahub.
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	last_updt_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was last updated in datahub.
+ent_cust_bill	bq_wls_pi_inv_sum	TABLE	COLUMN	last_updt_user_id	STRING	REQUIRED		Audit column: Identifier for the user that updated the record in datahub.
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	TABLE		TABLE		pipeline: billing	bq_wls_pi_othr_chrg_sec_sum
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	prod_inst_othr_sec_sum_dt	DATE	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	billg_cycl_yr_num	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	billg_cycl_mth_num	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	billg_cycl_cd	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	wls_pi_othr_chrg_sec_sum_dt_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	billing_cycle_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	cust_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	cust_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	bacct_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	billing_account_num	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	prod_instnc_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	prod_instnc_id	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	prim_pp_catlg_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	prim_pp_catlg_cd	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	secndry_pp_catlg_cd	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	equip_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	prod_equip_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	bill_document_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	src_clnt_acct_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	src_billg_acct_num	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	src_subscn_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	src_subscr_ph_num	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	src_prod_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	src_srvc_pkg_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	src_feat_cd	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	src_invc_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	src_clnt_struct_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	othr_chrg_cr_qty	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	othr_chrg_cr_amt	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	othr_chrg_cr_txt	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	othr_chrg_cr_start_dt	DATE	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	othr_chrg_cr_end_dt	DATE	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	proratd_ind	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	disc_ind	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	create_ts	TIMESTAMP	NULLABLE		Audit column: Date and time when record was created in datahub.
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	create_user_id	STRING	NULLABLE		Audit column: Identifier for the user that created the record in datahub.
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	last_updt_ts	TIMESTAMP	NULLABLE		Audit column: Date and time when record was last updated in datahub.
+ent_cust_bill	bq_wls_pi_othr_chrg_sec_sum	TABLE	COLUMN	last_updt_user_id	STRING	NULLABLE		Audit column: Identifier for the user that updated the record in datahub.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	TABLE		TABLE		pipeline: billing	bq_wls_pi_srv_pkg_feat_inv_sum
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	prod_instnc_reward_inv_sum_dt	DATE	REQUIRED		The date upon which the summary record was created.  In this instance, it represents Billing Cycle Instance close date.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	billg_cycl_yr_num	NUMERIC	REQUIRED		The year in which this summary was created. A Billing Cycle Instance is identified as a combination of a Billing Cycle Code, a Billing Cycle Year, and a Billing Cycle month. This column represents the year portion of this business identifier.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	billg_cycl_mth_num	NUMERIC	REQUIRED		The numerical representation of the month in which this summary was created. A Billing Cycle Instance is identified as a combination of a Billing Cycle Code, a Billing Cycle Year, and a Billing Cycle month. This column represents the month portion of this business identifier.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	billg_cycl_cd	STRING	REQUIRED		This is a source system code used to identify a specific billing cycle entry.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	wls_pi_srv_pkg_feat_inv_sum_dt_key	INTEGER	REQUIRED		Date key from calendar dimension representing the billing cycle close date.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	cust_key	INTEGER	REQUIRED		Customer key from customer dimension.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	bacct_key	INTEGER	REQUIRED		Billing account key from billing account dimension.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	prod_instnc_key	INTEGER	REQUIRED		Product instance key from product instance dimension.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	prim_pp_catlg_key	INTEGER	REQUIRED		Primary price plan catalog key from price plan catalog dimension.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	equip_key	INTEGER	REQUIRED		Equipment key from equipment dimension.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	billing_cycle_key	INTEGER	REQUIRED		Billing cycle key from billing cycle dimension.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	cust_id	NUMERIC	REQUIRED		Source business key , Unique Customer Identifier (mastered in the Customer ODS).
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	billing_account_num	STRING	REQUIRED		Source business account number from Enabler
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	prod_instnc_id	STRING	REQUIRED		Product instance identifier from source system.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	prim_pp_catlg_cd	STRING	REQUIRED		Primary price plan catalog code from source system.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	secndry_pp_catlg_cd	STRING	REQUIRED		Secondary price plan catalog code from source system.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	prod_equip_id	INTEGER	REQUIRED		Product equipment identifier from source system.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	bill_document_id	NUMERIC	REQUIRED		Bill document identifier from source system.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_invc_id	NUMERIC	REQUIRED		Automatically generated invoice identifier used to partition the overall tables and schema
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_invc_srvc_pkg_feat_id	NUMERIC	REQUIRED		Automatically generated number to uniquely identify each row in this table.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_clnt_struct_id	NUMERIC	REQUIRED		Logical FK: Stores the identifier of related Client Account Structure row so that it is possible to identify the SOCs and Rated Features that belong to a particular client account for a specific Invoice.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_srvc_typ_cd	STRING	REQUIRED		Stores codes that further qualify the type of the service associated with this Price Plan/SOC.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_parent_soc_cd	STRING	REQUIRED		Unique code representing the parent of the SOC in this row.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_soc_cd	STRING	REQUIRED		Unique codes representing SOCs and Price Plans available in the Billing system.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_soc_desc_txt	STRING	REQUIRED		Brief English description of the SOC characteristics.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_soc_desc_alt_txt	STRING	REQUIRED		Brief text description of the SOC characteristics in an alternate language.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_feat_cd	STRING	REQUIRED		Unique codes representing features of SOCs.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_feat_desc_txt	STRING	REQUIRED		Brief English description of the Feature characteristics.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_feat_desc_alt_txt	STRING	REQUIRED		Brief description of the Feature characteristics in an alternate language.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_feat_dsply_ind	STRING	REQUIRED		Indicates whether the Feature of a SOC should or should not to be displayed on the invoice.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_bill_zero_chrg_suprs_ind	STRING	REQUIRED		Indicates whether to suppress zero charge amount for this SOC on the bill.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_cust_id	NUMERIC	REQUIRED		Source business key , Unique Customer Identifier (mastered in the Customer ODS).
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_billg_acct_num	NUMERIC	REQUIRED		Source business account number from Enabler
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_srvc_resrc_str	STRING	REQUIRED		A particular identifier value assigned to a Service Instance that allows a Customer to consume usage-based Products or Services of the Enterprise. Some of the identifiers, like Wireline Telephone Number, are inventoried; others, like Email Address are not, though they must be unique among activated Service Instances.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	src_prim_pp_srvc_pkg_id	NUMERIC	REQUIRED		Default value -1000000000
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	create_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was created in datahub.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	create_user_id	STRING	REQUIRED		Audit column: Identifier for the user that created the record in datahub.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	last_updt_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was last updated in datahub.
+ent_cust_bill	bq_wls_pi_srv_pkg_feat_inv_sum	TABLE	COLUMN	last_updt_user_id	STRING	REQUIRED		Audit column: Identifier for the user that updated the record in datahub.
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	TABLE		TABLE		pipeline: billing	bq_wls_pi_value_add_sec_sum
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	prod_inst_val_sec_sum_dt	DATE	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	billg_cycl_yr_num	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	billg_cycl_mth_num	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	billg_cycl_cd	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	wls_pi_value_add_sec_sum_dt_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	billing_cycle_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	cust_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	cust_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	bacct_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	billing_account_num	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	prod_instnc_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	prod_instnc_id	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	prim_pp_catlg_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	prim_pp_catlg_cd	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	secndry_pp_catlg_cd	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	equip_key	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	prod_equip_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	bill_document_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	src_clnt_acct_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	src_billg_acct_num	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	src_subscn_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	src_subscr_ph_num	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	src_prod_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	src_srvc_pkg_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	src_feat_cd	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	src_invc_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	src_clnt_struct_id	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	val_add_qty	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	val_add_amt	NUMERIC	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	val_add_txt	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	val_add_start_dt	DATE	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	val_add_end_dt	DATE	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	proratd_ind	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	disc_ind	STRING	NULLABLE		
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	create_ts	TIMESTAMP	NULLABLE		Audit column: Date and time when record was created in datahub.
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	create_user_id	STRING	NULLABLE		Audit column: Identifier for the user that created the record in datahub.
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	last_updt_ts	TIMESTAMP	NULLABLE		Audit column: Date and time when record was last updated in datahub.
+ent_cust_bill	bq_wls_pi_value_add_sec_sum	TABLE	COLUMN	last_updt_user_id	STRING	NULLABLE		Audit column: Identifier for the user that updated the record in datahub.
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	TABLE		TABLE		pipeline: billing	bq_wls_pi_voice_srvc_sec_sum
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	prod_inst_voice_sec_sum_dt	DATE	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	billg_cycl_yr_num	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	billg_cycl_mth_num	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	billg_cycl_cd	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	wls_pi_voice_srvc_sec_sum_dt_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	cust_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	bacct_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	prod_instnc_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	prim_pp_catlg_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	equip_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	billing_cycle_key	INTEGER	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	cust_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	billing_account_num	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	prod_instnc_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	pp_catlg_cd	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	secndry_pp_catlg_cd	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	prod_equip_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	bill_document_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	voice_srvc_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	src_clnt_acct_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	src_billg_acct_num	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	src_subscn_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	src_subscr_ph_num	STRING	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	src_prod_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	src_srvc_pkg_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	src_invc_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	src_clnt_struct_id	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	voice_srvc_qty	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	voice_srvc_amt	NUMERIC	REQUIRED		
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	create_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was created in datahub.
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	create_user_id	STRING	REQUIRED		Audit column: Identifier for the user that created the record in datahub.
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	last_updt_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was last updated in datahub.
+ent_cust_bill	bq_wls_pi_voice_srvc_sec_sum	TABLE	COLUMN	last_updt_user_id	STRING	REQUIRED		Audit column: Identifier for the user that updated the record in datahub.
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	TABLE		TABLE		pipeline: usage	This table holds subscriber invoice data (AA_SUBSCRIBER_INVOICE_SUMMARY).
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	subscr_invc_sum_ts	TIMESTAMP	REQUIRED		PROD_INST_WLS_INV_SUM_TS column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	subscr_ph_num	STRING	REQUIRED		SRC_SUBSCRIBER_PHONE_NUM column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	clnt_struct_id	NUMERIC	REQUIRED		SRC_CLIENT_STRUCTURE_ID column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	prod_instnc_id	STRING	REQUIRED		SRC_SUBSCRIPTION_ID column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	prod_instnc_src_id	INTEGER	NULLABLE		Prod Instance source ID from Product Instance Dimension (e.g. KB=130)
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	air_actl_ovr_chrg_amt	NUMERIC	NULLABLE		AIR_ACTUAL_OVR_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	air_actl_ovr_min_qty	STRING	NULLABLE		AIR_ACTUAL_OVR_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	air_actl_ovr_sec_qty	NUMERIC	NULLABLE		AIR_ACTUAL_OVR_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	air_avail_pool_min_qty	STRING	NULLABLE		AIR_AVAIL_POOL_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	air_avail_pool_sec_qty	NUMERIC	NULLABLE		AIR_AVAIL_POOL_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	air_bfr_pool_chrg_amt	NUMERIC	NULLABLE		AIR_BFR_POOL_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	air_bfr_pool_ovr_min_qty	STRING	NULLABLE		AIR_BFR_POOL_OVR_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	air_bfr_pool_ovr_sec_qty	NUMERIC	NULLABLE		AIR_BFR_POOL_OVR_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	air_contrib_pool_min_qty	STRING	NULLABLE		AIR_CONTRIB_POOL_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	air_contrib_pool_sec_qty	NUMERIC	NULLABLE		AIR_CONTRIB_POOL_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	air_save_amt	NUMERIC	NULLABLE		AIR_SAVED_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	air_save_min_qty	STRING	NULLABLE		AIR_SAVED_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	air_save_sec_qty	NUMERIC	NULLABLE		AIR_SAVED_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	air_usg_disc_amt	NUMERIC	NULLABLE		AIR_USAGE_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	air_usg_min_qty	STRING	NULLABLE		AIR_USAGE_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	air_usg_sec_qty	NUMERIC	NULLABLE		AIR_USG_DISC_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	base_prcplan_chrg_amt	NUMERIC	NULLABLE		BASE_PRICEPLAN_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	billg_acct_num	NUMERIC	NULLABLE		SRC_BILLING_ACCOUNT_NUM column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	billg_cycl_cd	STRING	NULLABLE		BILLING_CYCLE_CD column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	billg_cycl_mth_num	NUMERIC	NULLABLE		BILLING_CYCLE_MONTH_NUM column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	billg_cycl_yr_num	NUMERIC	NULLABLE		BILLING_CYCLE_YEAR_NUM column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	clnt_acct_id	NUMERIC	NULLABLE		SRC_CLIENT_ACCOUNT_ID column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	disc_svgs_amt	NUMERIC	NULLABLE		DISC_SAVING_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	dshr_acct_tot_mb_qty	NUMERIC	NULLABLE		DSHR_ACCT_TOT_MB_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	dshr_contrib_mb_qty	NUMERIC	NULLABLE		DSHR_CONTRIB_MB_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	dshr_ovr_unit_chg_amt	NUMERIC	NULLABLE		DSHR_OVR_UNIT_CHG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	dshr_post_ovr_chg_amt	NUMERIC	NULLABLE		DSHR_POST_OVR_CHG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	dshr_post_ovr_chg_mb_qty	NUMERIC	NULLABLE		DSHR_POST_OVR_CHG_MB_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	dshr_usg_mb_qty	NUMERIC	NULLABLE		DSHR_USAGE_MB_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	invc_id	NUMERIC	NULLABLE		SRC_INVOICE_ID column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_actl_ovr_chrg_amt	NUMERIC	NULLABLE		LD_ACTUAL_OVR_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_actl_ovr_min_qty	STRING	NULLABLE		LD_ACTUAL_OVR_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_actl_ovr_sec_qty	NUMERIC	NULLABLE		LD_ACTUAL_OVR_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_avail_pool_min_qty	STRING	NULLABLE		LD_AVAIL_POOL_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_avail_pool_sec_qty	NUMERIC	NULLABLE		LD_AVAIL_POOL_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_bfr_pool_chrg_amt	NUMERIC	NULLABLE		LD_BFR_POOL_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_bfr_pool_ovr_min_qty	STRING	NULLABLE		LD_BFR_POOL_OVR_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_bfr_pool_ovr_sec_qty	NUMERIC	NULLABLE		LD_BFR_POOL_OVR_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_contrib_pool_min_qty	STRING	NULLABLE		LD_CONTRIB_POOL_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_contrib_pool_sec_qty	NUMERIC	NULLABLE		LD_CONTRIB_POOL_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_grp_chg_amt	NUMERIC	NULLABLE		LD_PTT_GRP_CHG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_grp_chg_min_qty	STRING	NULLABLE		LD_PTT_GRP_CHG_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_grp_chg_sec_qty	NUMERIC	NULLABLE		LD_PTT_GRP_CHG_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_grp_free_min_qty	STRING	NULLABLE		LD_PTT_GRP_FREE_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_grp_free_sec_qty	NUMERIC	NULLABLE		LD_PTT_GRP_FREE_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_grp_incl_min_qty	STRING	NULLABLE		LD_PTT_GRP_INCL_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_grp_incl_sec_qty	NUMERIC	NULLABLE		LD_PTT_GRP_INCL_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_grp_min_qty	STRING	NULLABLE		LD_PTT_GRP_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_grp_sec_qty	NUMERIC	NULLABLE		LD_PTT_GRP_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_priv_chrg_amt	NUMERIC	NULLABLE		LD_PTT_PRIV_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_priv_chrg_min_qty	STRING	NULLABLE		LD_PTT_PRIV_CHRG_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_priv_chrg_sec_qty	NUMERIC	NULLABLE		LD_PTT_PRIV_CHRG_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_priv_free_min_qty	STRING	NULLABLE		LD_PTT_PRIV_FREE_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_priv_free_sec_qty	NUMERIC	NULLABLE		LD_PTT_PRIV_FREE_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_priv_incl_min_qty	STRING	NULLABLE		LD_PTT_PRIV_INCL_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_priv_incl_sec_qty	NUMERIC	NULLABLE		LD_PTT_PRIV_INCL_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_priv_min_qty	STRING	NULLABLE		LD_PTT_PRIV_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_ptt_priv_sec_qty	NUMERIC	NULLABLE		LD_PTT_PRIV_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_save_amt	NUMERIC	NULLABLE		LD_SAVED_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_save_min_qty	STRING	NULLABLE		LD_SAVED_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_save_sec_qty	NUMERIC	NULLABLE		LD_SAVED_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_usg_disc_amt	NUMERIC	NULLABLE		LD_USAGE_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_usg_min_qty	STRING	NULLABLE		LD_USAGE_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ld_usg_sec_qty	NUMERIC	NULLABLE		LD_USG_DISC_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	prc_plan_cd	STRING	NULLABLE		SRC_PRICE_PLAN_CD column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	prc_plan_srvc_pkg_id	NUMERIC	NULLABLE		SRC_SERVICE_PACKAGE_ID column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	prod_id	NUMERIC	NULLABLE		SRC_PRODUCT_ID column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_grp_air_chg_amt	NUMERIC	NULLABLE		PTT_GRP_AIR_CHG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_grp_air_chg_min_qty	STRING	NULLABLE		PTT_GRP_AIR_CHG_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_grp_air_chg_sec_qty	NUMERIC	NULLABLE		PTT_GRP_AIR_CHG_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_grp_air_free_min_qty	STRING	NULLABLE		PTT_GRP_AIR_FREE_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_grp_air_free_sec_qty	NUMERIC	NULLABLE		PTT_GRP_AIR_FREE_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_grp_air_incl_min_qty	STRING	NULLABLE		PTT_GRP_AIR_INCL_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_grp_air_incl_sec_qty	NUMERIC	NULLABLE		PTT_GRP_AIR_INCL_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_grp_air_min_qty	STRING	NULLABLE		PTT_GRP_AIR_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_grp_air_sec_qty	NUMERIC	NULLABLE		PTT_GRP_AIR_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_priv_air_chrg_amt	NUMERIC	NULLABLE		PTT_PRIV_AIR_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_priv_air_chrg_min_qty	STRING	NULLABLE		PTT_PRIV_AIR_CHRG_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_priv_air_chrg_sec_qty	NUMERIC	NULLABLE		PTT_PRIV_AIR_CHRG_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_priv_air_free_min_qty	STRING	NULLABLE		PTT_PRIV_AIR_FREE_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_priv_air_free_sec_qty	NUMERIC	NULLABLE		PTT_PRIV_AIR_FREE_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_priv_air_incl_min_qty	STRING	NULLABLE		PTT_PRIV_AIR_INCL_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_priv_air_incl_sec_qty	NUMERIC	NULLABLE		PTT_PRIV_AIR_INCL_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_priv_air_min_qty	STRING	NULLABLE		PTT_PRIV_AIR_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	ptt_priv_air_sec_qty	NUMERIC	NULLABLE		PTT_PRIV_AIR_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	reward_acct_bal_amt	NUMERIC	NULLABLE		REWARD_ACCOUNT_BALANCE_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	reward_acct_contrib_amt	NUMERIC	NULLABLE		REWARD_ACCOUNT_CONTRIB_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_int_dshr_acct_tot_mb_qty	NUMERIC	NULLABLE		RM_INT_DSHR_ACCT_TOT_MB_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_int_dshr_contrib_mb_qty	NUMERIC	NULLABLE		RM_INT_DSHR_CONTRIB_MB_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_int_dshr_ovr_unit_chg_amt	NUMERIC	NULLABLE		RM_INT_DSHR_OVR_UNIT_CHG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_int_dshr_post_ovr_chg_amt	NUMERIC	NULLABLE		RM_INT_DSHR_POSTOVR_CHG_MB_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_int_dshr_postovr_chg_mb_qty	NUMERIC	NULLABLE		RM_INT_DSHR_POST_OVR_CHG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_int_dshr_usg_mb_qty	NUMERIC	NULLABLE		RM_INT_DSHR_USAGE_MB_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_na_dshr_acct_tot_mb_qty	NUMERIC	NULLABLE		RM_NA_DSHR_ACCT_TOT_MB_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_na_dshr_contrib_mb_qty	NUMERIC	NULLABLE		RM_NA_DSHR_CONTRIB_MB_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_na_dshr_ovr_unit_chg_amt	NUMERIC	NULLABLE		RM_NA_DSHR_OVR_UNIT_CHG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_na_dshr_post_ovr_chg_amt	NUMERIC	NULLABLE		RM_NA_DSHR_POSTOVR_CHG_MB_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_na_dshr_postovr_chg_mb_qty	NUMERIC	NULLABLE		RM_NA_DSHR_POST_OVR_CHG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_na_dshr_usg_mb_qty	NUMERIC	NULLABLE		RM_NA_DSHR_USAGE_MB_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_us_dshr_acct_tot_mb_qty	NUMERIC	NULLABLE		RM_US_DSHR_ACCT_TOT_MB_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_us_dshr_contrib_mb_qty	NUMERIC	NULLABLE		RM_US_DSHR_CONTRIB_MB_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_us_dshr_ovr_unit_chg_amt	NUMERIC	NULLABLE		RM_US_DSHR_OVR_UNIT_CHG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_us_dshr_post_ovr_chg_amt	NUMERIC	NULLABLE		RM_US_DSHR_POSTOVR_CHG_MB_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_us_dshr_postovr_chg_mb_qty	NUMERIC	NULLABLE		RM_US_DSHR_POST_OVR_CHG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	rm_us_dshr_usg_mb_qty	NUMERIC	NULLABLE		RM_US_DSHR_USAGE_MB_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_air_actl_ovr_chrg_amt	NUMERIC	NULLABLE		ROAM_AIR_ACTUAL_OVR_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_air_actl_ovr_min_qty	STRING	NULLABLE		ROAM_AIR_ACTUAL_OVR_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_air_actl_ovr_sec_qty	NUMERIC	NULLABLE		ROAM_AIR_ACTUAL_OVR_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_air_avail_pool_min_qty	STRING	NULLABLE		ROAM_AIR_AVAIL_POOL_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_air_avail_pool_sec_qty	NUMERIC	NULLABLE		ROAM_AIR_AVAIL_POOL_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_air_bfr_pool_chrg_amt	NUMERIC	NULLABLE		ROAM_AIR_BFR_POOL_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_air_bfr_pool_ovr_min_qty	STRING	NULLABLE		ROAM_AIR_BFR_POOL_OVR_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_air_bfr_pool_ovr_sec_qty	NUMERIC	NULLABLE		ROAM_AIR_BFR_POOL_OVR_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_air_contrib_pool_min_qty	STRING	NULLABLE		ROAM_AIR_CONTRIB_POOL_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_air_contrib_pool_sec_qty	NUMERIC	NULLABLE		ROAM_AIR_CONTRIB_POOL_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_air_save_amt	NUMERIC	NULLABLE		ROAM_AIR_SAVED_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_air_save_min_qty	STRING	NULLABLE		ROAM_AIR_SAVED_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_air_saved_sec_qty	NUMERIC	NULLABLE		ROAM_AIR_SAVED_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_air_usg_min_qty	STRING	NULLABLE		ROAM_AIR_USAGE_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_air_usg_sec_qty	NUMERIC	NULLABLE		ROAM_AIR_USAGE_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ld_actl_ovr_chrg_amt	NUMERIC	NULLABLE		ROAM_LD_ACTUAL_OVR_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ld_actl_ovr_min_qty	STRING	NULLABLE		ROAM_LD_ACTUAL_OVR_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ld_actl_ovr_sec_qty	NUMERIC	NULLABLE		ROAM_LD_ACTUAL_OVR_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ld_avail_pool_min_qty	STRING	NULLABLE		ROAM_LD_AVAIL_POOL_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ld_avail_pool_sec_qty	NUMERIC	NULLABLE		ROAM_LD_AVAIL_POOL_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ld_bfr_pool_chrg_amt	NUMERIC	NULLABLE		ROAM_LD_BFR_POOL_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ld_bfr_pool_ovr_min_qty	STRING	NULLABLE		ROAM_LD_BFR_POOL_OVR_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ld_bfr_pool_ovr_sec_qty	NUMERIC	NULLABLE		ROAM_LD_BFR_POOL_OVR_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ld_contrib_pool_min_qty	STRING	NULLABLE		ROAM_LD_CONTRIB_POOL_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ld_contrib_pool_sec_qty	NUMERIC	NULLABLE		ROAM_LD_CONTRIB_POOL_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ld_save_amt	NUMERIC	NULLABLE		ROAM_LD_SAVED_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ld_save_min_qty	STRING	NULLABLE		ROAM_LD_SAVED_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ld_saved_sec_qty	NUMERIC	NULLABLE		ROAM_LD_SAVED_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ld_usg_min_qty	STRING	NULLABLE		ROAM_LD_USAGE_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ld_usg_sec_qty	NUMERIC	NULLABLE		ROAM_LD_USAGE_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ptt_priv_amt	NUMERIC	NULLABLE		ROAM_PTT_PRIV_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ptt_priv_chrg_amt	NUMERIC	NULLABLE		ROAM_PTT_PRIV_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ptt_priv_ld_chrg_amt	NUMERIC	NULLABLE		ROAM_PTT_PRIV_LD_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ptt_priv_ld_min_qty	STRING	NULLABLE		ROAM_PTT_PRIV_LD_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ptt_priv_ld_sec_qty	NUMERIC	NULLABLE		ROAM_PTT_PRIV_LD_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ptt_priv_min_qty	STRING	NULLABLE		ROAM_PTT_PRIV_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ptt_priv_sec_qty	NUMERIC	NULLABLE		ROAM_PTT_PRIV_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	roam_ptt_priv_surchrg_amt	NUMERIC	NULLABLE		ROAM_PTT_PRIV_SURCHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	srvc_plan_disc_amt	NUMERIC	NULLABLE		SRVC_PLAN_DISC_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_911_chrg_amt	NUMERIC	NULLABLE		TOTAL_911_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_911_chrg_qty	NUMERIC	NULLABLE		TOTAL_911_CHRG_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_adjmt_amt	NUMERIC	NULLABLE		TOTAL_ADJMT_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_air_less_incl_amt	NUMERIC	NULLABLE		TOTAL_AIR_LESS_INCL_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_data_srvc_chrg_amt	NUMERIC	NULLABLE		TOTAL_DATA_SRVC_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_gst_tax_amt	NUMERIC	NULLABLE		TOTAL_GST_TAX_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_hst_tax_amt	NUMERIC	NULLABLE		TOTAL_HST_TAX_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_id_chrg_amt	NUMERIC	NULLABLE		TOTAL_INVOICE_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_id_dom_chrg_amt	NUMERIC	NULLABLE		TOTAL_LD_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_invc_chrg_amt	NUMERIC	NULLABLE		TOTAL_LD_DOM_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_lcl_airtime_chrg_amt	NUMERIC	NULLABLE		TOTAL_LD_DOM_CHRG_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_dom_chrg_min_qty	STRING	NULLABLE		TOTAL_LD_DOM_CHRG_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_dom_chrg_sec_qty	NUMERIC	NULLABLE		TOTAL_LD_DOM_FREE_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_dom_free_min_qty	STRING	NULLABLE		TOTAL_LD_DOM_FREE_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_dom_free_sec_qty	NUMERIC	NULLABLE		TOTAL_LD_DOM_INCL_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_dom_incl_min_qty	STRING	NULLABLE		TOTAL_LD_DOM_INCL_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_dom_incl_sec_qty	NUMERIC	NULLABLE		TOTAL_LD_DOM_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_dom_min_qty	STRING	NULLABLE		TOTAL_LD_DOM_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_dom_sec_qty	NUMERIC	NULLABLE		TOTAL_LD_USINTL_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_usintl_chrg_amt	NUMERIC	NULLABLE		TOTAL_LD_USINTL_CHRG_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_usintl_chrg_min_qty	STRING	NULLABLE		TOTAL_LD_USINTL_CHRG_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_usintl_chrg_sec_qty	NUMERIC	NULLABLE		TOTAL_LD_USINTL_FREE_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_usintl_free_min_qty	STRING	NULLABLE		TOTAL_LD_USINTL_FREE_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_usintl_free_sec_qty	NUMERIC	NULLABLE		TOTAL_LD_USINTL_INCL_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_usintl_incl_min_qty	STRING	NULLABLE		TOTAL_LD_USINTL_INCL_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_usintl_incl_sec_qty	NUMERIC	NULLABLE		TOTAL_LD_USINTL_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_usintl_min_qty	STRING	NULLABLE		TOTAL_LD_USINTL_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ld_usintl_sec_qty	NUMERIC	NULLABLE		TOTAL_LOCAL_AIRTIME_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_non_tax_adjmt_amt	NUMERIC	NULLABLE		TOTAL_NETWORK_ACCESS_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ntwk_acc_amt	NUMERIC	NULLABLE		TOTAL_NON_TAX_ADJMT_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_other_chrg_cr_amt	NUMERIC	NULLABLE		TOTAL_OTHER_CHRG_CREDIT_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_pgr_chrg_amt	NUMERIC	NULLABLE		TOTAL_PAGER_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_pgr_chrg_msg_qty	NUMERIC	NULLABLE		TOTAL_PAGER_CHRG_MSG_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_pgr_incl_msg_qty	NUMERIC	NULLABLE		TOTAL_PAGER_INCL_MSG_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_pgr_msg_qty	NUMERIC	NULLABLE		TOTAL_PAGER_MSG_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ph_air_chrg_amt	NUMERIC	NULLABLE		TOTAL_PHONE_AIR_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ph_air_chrg_min_qty	STRING	NULLABLE		TOTAL_PHONE_AIR_CHRG_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ph_air_chrg_sec_qty	NUMERIC	NULLABLE		TOTAL_PHONE_AIR_CHRG_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ph_air_free_min_qty	STRING	NULLABLE		TOTAL_PHONE_AIR_FREE_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ph_air_free_sec_qty	NUMERIC	NULLABLE		TOTAL_PHONE_AIR_FREE_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ph_air_incl_min_qty	STRING	NULLABLE		TOTAL_PHONE_AIR_INCL_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ph_air_incl_sec_qty	NUMERIC	NULLABLE		TOTAL_PHONE_AIR_INCL_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ph_air_min_qty	STRING	NULLABLE		TOTAL_PHONE_AIR_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_ph_air_sec_qty	NUMERIC	NULLABLE		TOTAL_PHONE_AIR_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_pst_tax_amt	NUMERIC	NULLABLE		TOTAL_PST_TAX_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_qst_tax_amt	NUMERIC	NULLABLE		TOTAL_QST_TAX_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_roam_chrg_amt	NUMERIC	NULLABLE		TOTAL_ROAM_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_roam_ph_amt	NUMERIC	NULLABLE		TOTAL_ROAM_PHONE_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_roam_ph_chrg_amt	NUMERIC	NULLABLE		TOTAL_ROAM_PHONE_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_roam_ph_id_chrg_amt	NUMERIC	NULLABLE		TOTAL_ROAM_PHONE_LD_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_roam_ph_ld_min_qty	STRING	NULLABLE		TOTAL_ROAM_PHONE_LD_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_roam_ph_ld_sec_qty	NUMERIC	NULLABLE		TOTAL_ROAM_PHONE_LD_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_roam_ph_min_qty	STRING	NULLABLE		TOTAL_ROAM_PHONE_MIN_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_roam_ph_sec_qty	NUMERIC	NULLABLE		TOTAL_ROAM_PHONE_SEC_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_roam_ph_surchrg_amt	NUMERIC	NULLABLE		TOTAL_ROAM_PHONE_SURCHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_roam_tax_amt	NUMERIC	NULLABLE		TOTAL_ROAM_TAX_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_saf_chrg_amt	NUMERIC	NULLABLE		TOTAL_SAF_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_saf_chrg_qty	NUMERIC	NULLABLE		TOTAL_SAF_CHRG_QTY column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_tax_adjmt_amt	NUMERIC	NULLABLE		TOTAL_TAX_ADJMT_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_tax_amt	NUMERIC	NULLABLE		TOTAL_TAX_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_val_added_srvc_amt	NUMERIC	NULLABLE		TOTAL_VAL_ADDED_SRVC_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_val_added_srvc_disc_amt	NUMERIC	NULLABLE		TOTAL_VAL_ADDED_SRVC_DISC_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	tot_voice_srvc_chrg_amt	NUMERIC	NULLABLE		TOTAL_VOICE_SRVC_CHRG_AMT column from source DMADM.PROD_INSTNC_WLS_INV_SUM
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	create_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was created in datahub.
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	create_user_id	STRING	REQUIRED		Audit column: Identifier for the user that created the record in datahub.
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	last_updt_ts	TIMESTAMP	REQUIRED		Audit column: Date and time when record was last updated in datahub.
+ent_usage_unrated	bq_wls_subscr_invc_dtl	TABLE	COLUMN	last_updt_user_id	STRING	REQUIRED		Audit column: Identifier for the user that updated the record in datahub.

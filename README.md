@@ -44,6 +44,7 @@ Everything is run by hand with the scripts and Google Sheets. An AI model (Claud
 | 7 | `python sync.py check --product p3bill` | Decodes every migration block as BigQuery would see it and compares it to `schema.json`; checks the rules, label, line endings and `bash -n`. Must say "no problems". | script |
 | 8 | you: `git diff`, stage, commit, push, PR, deploy | | You |
 | 9 | `python sync.py verify --product p3bill` | After deploy: reads the raw live text in dv, qa and pr and compares to the repo. | script |
+| 10 | `python sync.py metadata --product p3bill` | Optional, after apply: writes the metadata TSV (one row per table and column) to paste into the data product sheet. | script |
 
 ### Folders by team
 Everything is grouped by team, then by data product: `products\<team>\<product>.json` and `work\<team>\<product>\`. Only the c360 team is set up (`products\c360\`, `work\c360\`). The team defaults to `c360`; for another team (for example b360) create `products\b360\` and add `--team b360` to every command. The file also holds `"team"`, which `validate` checks against the folder.
@@ -65,6 +66,7 @@ Replace `p3bill` with your product name.
   - `tables`: every table as `dataset.table`. A product can span several datasets, so write the dataset on each line.
   - `branch`: for example `feat-kb-metadata-descriptions`.
   - `abbr_overrides`: the abbreviations in your table and column names whose shared-table meaning is wrong or depends on context. Per token: `table` and `column` (the words the text should use at that level; any one of them is enough), and `avoid` (wrong expansions). Example of a saved entry: `"sec": {"table": ["section"], "column": ["second", "section"], "avoid": ["security", "secondary"]}`. The shared abbreviation table (`bq_abbr_list`) is not trusted for these. Start with an empty list (`{}`): nothing is assumed. TDS confirms the real meanings on the sheet and `abbrs --input` saves them here (entries saved that way have `"confirmed": true`).
+  - `abbr_ignore`: words that are not abbreviations but still show on the sheet (for example `["type", "saving"]`). Start with `[]`. The script already leaves out ordinary words: words the descriptions use, words the shared table spells out in full (type, create, item), and a word the table only maps to itself.
   - Leave the other settings alone unless something moved (`repo_path` is where the repo is, relative to this folder).
 - **What `validate` does:** only checks the file. It writes nothing. It makes sure no placeholders (`<...>`) are left, the product name and label look right, each table is `dataset.table` with no repeats, the repo is where `repo_path` says and every table has a `schema.json` in it.
 - **You should see:** "OK: ... has N tables, label ..., branch ...", with the next command.
@@ -79,7 +81,7 @@ Replace `p3bill` with your product name.
 - **What it does:** marks descriptions that are blank, placeholder text, too short, cut off or wrong for an abbreviation, and notes when a stronger source exists.
 - **You should see:** "Wrote work\c360\<name>\flags.json" and "X of Y descriptions flagged". Hundreds flagged is normal for a new product.
 
-- **Abbreviations:** the same step prints "N abbreviations need TDS to confirm their meaning". They appear in the sheet, not in a separate file (see Step 4).
+- **Abbreviations:** the same step prints "N abbreviations listed on the sheet for TDS to confirm (X with one clear meaning, Y unclear)" and writes them to `abbrs.json`. They appear in the sheet, not in a separate file (see Step 4).
 
 ### Step 2b: `python sync.py sources --product <name>`
 - **What it does:** finds the staging tables that feed each table (via the DAG and work views) for the "This table is sourced from ..." sentence.
@@ -90,7 +92,7 @@ Replace `p3bill` with your product name.
 
 ### Step 4: `python sync.py sheet --product <name>`
 - **What it does:** builds the sheet file in the BILLE layout (table row, label row and column rows with the current text, proposed text, source, score, origin and status) and `<name>_format.gs`, which formats the tab.
-- **Abbreviations on the sheet:** nothing is assumed about what an abbreviation means. The column **Abbreviations to confirm** lists, on each table row, every abbreviation in the table's name and its columns, and on each column row the ones in that column's name, each with the meaning the shared table gives: `cust = customer`, `sec = second`, `min = minimum / minute`, or `ptt = ?` when the shared table has none. Ordinary words (billing, data, plan) are left out. TDS checks them. Where the proposal is right it needs no change. Where it is wrong or missing, TDS writes the right meaning in **Abbreviation meanings (TDS)**, normally on the table row, one per line: `sec = section`, `sec (column) = second / section` (a level in brackets limits it to tables or columns, `/` separates alternatives), `sec != security, secondary` (words to avoid). It does not change the Status colour by itself.
+- **Abbreviations on the sheet:** nothing is assumed about what an abbreviation means. The column **Abbreviations to confirm** lists, on each table row, every abbreviation in the table's name and its columns, and on each column row the ones in that column's name, each with the meaning the shared table gives: `cust = customer`, `sec = second`, `min = minimum / minute`, or `ptt = ?` when the shared table has none. Ordinary words (billing, data, plan) are left out. TDS checks them. Where the proposal is right it needs no change. Where it is wrong or missing, TDS writes the right meaning in **Abbreviation meanings (TDS)**, normally on the table row, one per line: `sec = section`, `sec (column) = second / section` (a level in brackets limits it to tables or columns, `/` separates alternatives), `sec != security, secondary` (words to avoid). A row whose own name has an abbreviation that is still open (several meanings or `?`) is `TDS to confirm` (yellow) with "Abbreviation not confirmed yet: ..." in the Note, whatever the source, because its description may rest on a wrong meaning. Abbreviations with one clear meaning do not colour a row. Once TDS answers and you run the 5c step and `sheet` again, those rows lose the colour.
 - **After TDS answers:** export the tab as TSV and run `python sync.py abbrs --product <name> --input reviewed.tsv --accept-listed`. It saves what TDS wrote, and with `--accept-listed` it also confirms every listed abbreviation that has one clear meaning and no answer from TDS (use that flag only once TDS has signed off the list). Abbreviations with several meanings or `?` stay open until TDS answers them. Then run `flag` and `sheet` again: confirmed abbreviations leave the list, and the descriptions are checked and chosen with the confirmed meanings.
 - **Abbreviation check:** `sheet` checks the proposed text of every table and column against `abbr_overrides`. If the best source description uses a wrong expansion (for example `sec` read as "security"), it takes another source's description when that one is clean. If none is clean, it keeps the best one, sets Status to `TDS to confirm` and writes "Check the abbreviations: ..." in the Note. Fix those rows in the sheet and set the origin to `Written by team`.
 - **You should see:** "Wrote work\c360\<name>\<name>_sheet.tsv (N rows incl header)", "Wrote ...<name>_format.gs", then the next steps.
@@ -100,7 +102,8 @@ Replace `p3bill` with your product name.
   3. Write the "needs a new description" rows (see Writing new descriptions), then send to TDS.
 
 ### Step 5: TDS review
-- **What it does:** TDS answers in the TDS response and Comments columns. You fix the sheet, then download the tab as TSV (File, Download, Tab-separated values).
+- **What it does:** TDS answers in the TDS response and Comments columns, writes abbreviation meanings in **Abbreviation meanings (TDS)**, and changes Status to `Confirmed` as rows are agreed. You fix the sheet, then download the tab as TSV (File, Download, Tab-separated values).
+- **Suggested order:** do the abbreviations first. Send the sheet, get the abbreviation meanings back, run step 5c, then `flag` and `sheet` again (the descriptions are chosen and checked with the confirmed meanings, and most yellow rows from open abbreviations go away). Paste the new sheet, then ask TDS to review the descriptions.
 
 ### Step 5b: `python sync.py format --product <name> --input reviewed.tsv`
 - **Why:** `apply` writes the Proposed value exactly as it is, and refuses text that is not formatted. So the sheet must already hold the final text before you apply, and this step makes sure it does. It matters most after TDS edits and for text you or a model wrote by hand.
@@ -124,6 +127,11 @@ Replace `p3bill` with your product name.
 - **What it does:** after deploy, reads the raw live text in dv, qa and pr and compares it to the repo.
 - **You should see:** "verify finished, live matches the repo in dv, qa and pr". Differences mean it is not deployed yet or something did not run. The console and Sheets show line breaks as spaces, but this check reads the real text.
 
+### Step 10 (optional): `python sync.py metadata --product <name>`
+- **What it does:** reads the product's `schema.json` files from the repo (run it after `apply`, so it holds the new text) and writes `work\c360\<name>\<name>_metadata.tsv` and `<name>_metadata_format.gs`. The layout matches the Metadata tab of the data product sheet: `Dataset, Table, Object Type, Level, Column, Data Type, Mode, Label, Description`. Each table has one `TABLE` row (Object Type `VIEW` for views, Label `pipeline: <label>`, the table description) followed by one `COLUMN` row per column.
+- **You should see:** "Wrote ...\<name>_metadata.tsv (N rows incl header, M tables)". Open it in Notepad, copy, paste at cell A1 of a new tab, then run `formatMetadata` from the `.gs` file (Extensions > Apps Script) for the header colour, filter and blue table rows.
+- **It does not need BigQuery:** it only reads the repo, so it shows what you applied, not what is deployed.
+
 ### Sheet formatting (step 4)
 The script gives the header dark blue and bold, table rows light blue, and wraps text, freezes the header and turns the filter on. Two columns
 decide the colours and what TDS sees:
@@ -131,7 +139,7 @@ decide the colours and what TDS sees:
 | Column | Values | What it is for |
 |---|---|---|
 | **Proposed value origin** (J) | BigQuery (existing), Collibra (existing), AI generated (legacy job), AI generated (Knowledge Catalog), Written by team, AI generated (new draft) | Where the proposed text came from: one of our existing sources, text an AI model created, or text a person wrote. The script fills it; for a "needs a new description" row, pick it when you write the text. |
-| **Status** (K) | `TDS to confirm`, `Confirmed` | Dropdown. The script sets `TDS to confirm` for everything that was formed or written (AI generated text and text written by the team; the "sourced from" sentence alone does not need confirming, it is only explained in the Note) and leaves rows copied from Collibra or BigQuery blank. When TDS agrees, change it to `Confirmed`. |
+| **Status** (K) | `TDS to confirm`, `Confirmed` | Dropdown. The script sets `TDS to confirm` for everything that was formed or written (AI generated text and text written by the team; the "sourced from" sentence alone does not need confirming, it is only explained in the Note) and leaves rows copied from Collibra or BigQuery blank, unless the row's own name has an abbreviation that is still open (then it is `TDS to confirm` too). When TDS agrees, change it to `Confirmed`. |
 
 Colours follow Status: **yellow** = `TDS to confirm`, **green** = `Confirmed`, no colour = no review needed.
 The `.gs` script made by `sheet` sets all of this (header, wrap, freeze, filter, widths, the two colours,
@@ -147,7 +155,7 @@ name alone is not enough:
 1. The table: its name, dataset, current description and the pipeline label.
 2. The sibling columns of the same table with their descriptions (shows what the table is about).
 3. The "is sourced from" tables (`work/c360/<product>/sources.json`) and the DAG or work view that loads it.
-4. The abbreviation list (`bq_abbr_list`). It has wrong entries (for example `rm`, `pi`, `sec`, `mb`), so
+4. The confirmed abbreviation meanings (`abbr_overrides` in the product file). The shared list (`bq_abbr_list`) has wrong entries (for example `rm`, `pi`, `sec`, `mb`), so
    treat it as a hint and check against the table's other columns.
 5. Descriptions of the same column name in sibling tables of the product, if any.
 6. The format rules below, and no invented facts: if the meaning is unclear, leave it for TDS.
