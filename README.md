@@ -86,7 +86,7 @@ Replace `p3bill` with your product name.
 ### Step 4: `python sync.py sheet --product <name>`
 - **What it does:** builds the sheet file in the BILLE layout: each table row, label row and column row, the current text, the proposed text, the source and score, and a note.
 - **You should see:** "Wrote work\c360\<name>\<name>_sheet.tsv (N rows incl header)".
-- **Then you:** open the file in Notepad, select all, copy, paste into A1 of a new tab, and format it (see Sheet formatting). Write the "needs a new description" rows (see Writing new descriptions), highlight what we formed yellow, then send to TDS.
+- **Then you:** open the file in Notepad, select all, copy, paste into A1 of a new tab, and format it (see Sheet formatting). Write the "needs a new description" rows (see Writing new descriptions), check the Status column (yellow rows are for TDS), then send to TDS.
 
 ### Step 5: TDS review
 - **What it does:** TDS answers in the TDS response and Comments columns. You fix the sheet, then download the tab as TSV (File, Download, Tab-separated values).
@@ -107,10 +107,19 @@ Replace `p3bill` with your product name.
 - **You should see:** "verify finished, live matches the repo in dv, qa and pr". Differences mean it is not deployed yet or something did not run. The console and Sheets show line breaks as spaces, but this check reads the real text.
 
 ### Sheet formatting (step 4)
-Same as the BILLE tab: header dark blue and bold, table rows light blue, wrap text, freeze the
-header, filter on. **Yellow** any cell we formed or added context to (new or rewritten
-description, new column row), with a Note starting "TDS to confirm" and the basis (which source or
-which facts). Rows copied unchanged from a source are not yellow.
+Header dark blue and bold, table rows light blue, wrap text, freeze the header, filter on. Two columns
+decide the colours and what TDS sees:
+
+| Column | Values | What it is for |
+|---|---|---|
+| **Proposed value origin** (J) | BigQuery (existing), Collibra (existing), AI generated (legacy job), AI generated (Knowledge Catalog), Written by team, AI generated (new draft) | Where the proposed text came from: one of our existing sources, text an AI model created, or text a person wrote. The script fills it; for a "needs a new description" row, pick it when you write the text. |
+| **Status** (K) | `TDS to confirm`, `Confirmed` | Dropdown. The script sets `TDS to confirm` for everything that was formed or written (AI generated text, text written by the team, the table "sourced from" sentence) and leaves rows copied from Collibra or BigQuery blank. When TDS agrees, change it to `Confirmed`. |
+
+Colours follow Status: **yellow** = `TDS to confirm`, **green** = `Confirmed`, no colour = no review needed.
+Set them up on the new tab with these conditional-format custom formulas, applied to columns C to K
+(`=$K2="TDS to confirm"` yellow, `=$K2="Confirmed"` green), and a dropdown (data validation, list) on
+K2:K1000 with the two Status values and on J2:J1000 with the origin values above. The Note column is
+free text only (for example why a description was rewritten); do not use it for status.
 
 ### Writing new descriptions (rows marked "needs a new description")
 These columns (and tables) have no usable description in BigQuery, Collibra, the AI table or Knowledge
@@ -134,8 +143,7 @@ Example prompt:
 > cannot support from this context. Return a table of column name and description.
 
 Then check every draft yourself against the table's context, paste it into the "Proposed value" column,
-set "Winning source" to the model used, colour the cell yellow and start the Note with "TDS to confirm"
-plus the basis. A draft is a proposal: TDS confirms it like any other formed description.
+set "Proposed value origin" to `Written by team` or `AI generated (new draft)`, set Status to `TDS to confirm` and put the basis in the Note. A draft is a proposal: TDS confirms it like any other formed description.
 
 ## Rules for the text (apply enforces them)
 - Table: starts `This table contains ...`; view: `This view contains ...`; column: `This column contains ...`.

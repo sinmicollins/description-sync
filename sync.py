@@ -38,8 +38,21 @@ ENVS = {
     "pr": "cio-datahub-enterprise-pr-183a",
 }
 SHEET_HEADER = ["Dataset", "Table", "Column", "Change type", "Winning source", "Current score",
-                "Proposed score", "Current value", "Proposed value", "BigQuery label",
-                "Repo label (schema.json)", "Note", "TDS response", "Comments"]
+                "Proposed score", "Current value", "Proposed value", "Proposed value origin", "Status",
+                "BigQuery label", "Repo label (schema.json)", "Note", "TDS response", "Comments"]
+STATUS_TODO, STATUS_DONE = "TDS to confirm", "Confirmed"
+ORIGINS = ["BigQuery (existing)", "Collibra (existing)", "AI generated (legacy job)",
+           "AI generated (Knowledge Catalog)", "Written by team", "AI generated (new draft)"]
+ORIGIN_OF = {"bigquery": ORIGINS[0], "collibra": ORIGINS[1], "ai": ORIGINS[2], "knowledge catalog": ORIGINS[3]}
+
+
+def origin_of(source):
+    return ORIGIN_OF.get((source or "").strip().lower(), "")
+
+
+def status_for(origin):
+    """AI generated text is always confirmed by TDS; so is anything we wrote."""
+    return STATUS_TODO if (origin.startswith("AI generated") or origin == "Written by team") else ""
 PLACEHOLDER = re.compile(r"(column|field|table)\s+(of|from)\s+(the\s+)?(source\s+)?(table|column|[A-Za-z_]+\.[A-Za-z_]+)|^unable to generate|^produce\b|^create\b", re.I)
 TOKEN_STOP = {"id", "cd", "nm", "ts", "dt", "num", "txt"}  # too generic to judge as abbreviations
 
@@ -446,12 +459,17 @@ def cmd_sheet(a):
         note = d.get("note", "")
         if added_src:
             ctype = ctype if ctype not in ("No change", "Format change") else "Layout change to table description"
-            note = (note + " " if note else "TDS to confirm. ") + (
+            note = (note + " " if note else "") + (
                 "The 'is sourced from' sentence lists the staging tables found by following the work views that load this table in cio-datahub-dsc-etl.")
+        if d.get("text"):
+            t_origin = origin_of(d.get("source")) or "Written by team"
+        else:
+            t_origin = ORIGINS[0]
+        t_status = STATUS_TODO if (d.get("text") or added_src or status_for(t_origin)) else ""
         rows.append([item["dataset"], t, "(table description)", ctype, d.get("source", ""), "", "", cur_t, prop_t,
-                     "", "", note, "", ""])
+                     t_origin, t_status, "", "", note, "", ""])
         rows.append(["", "", "(pipeline label)", "Label change to " + cfg["pipeline_label"], "", "", "", "",
-                     cfg["pipeline_label"], (live_pr.get("labels") or {}).get("pipeline", ""),
+                     cfg["pipeline_label"], "", "", (live_pr.get("labels") or {}).get("pipeline", ""),
                      item["repo"]["labels"].get("pipeline", ""), "", "", ""])
         live_cols = {c["name"]: c["description"] for c in (live_pr.get("columns") or [])}
         for c in item["repo"]["columns"]:
@@ -463,16 +481,22 @@ def cmd_sheet(a):
             cur_score = next((x["score"] for x in cands if (x["text"] or "").strip() == (cur or "").strip()), "")
             if d.get("text"):
                 prop, src, score, ct = d["text"], d.get("source", ""), d.get("score", ""), d.get("change_type", "Rewritten")
+                origin = origin_of(src) or "Written by team"
+                status = STATUS_TODO
             elif f.get("reasons"):
                 b = best_candidate(cands)
                 if b and (b["score"] or 0) >= 70:
                     prop, src, score, ct = with_prefix(b["text"], "column"), b["source"], b["score"], "Weak in BigQuery"
+                    origin = origin_of(src)
+                    status = status_for(origin)
                 else:
                     prop, src, score, ct = "", "", "", "Weak in BigQuery (needs a new description)"
+                    origin, status = "", STATUS_TODO  # a person writes it (pick the origin when you do)
             else:
                 prop, src, score = with_prefix(cur, "column"), "", ""
                 ct = "No change" if prop == (cur or "").strip() else "Format change"
-            rows.append(["", "", n, ct, src, cur_score, score, cur, prop, "", "", d.get("note", ""), "", ""])
+                origin, status = ORIGINS[0], ""
+            rows.append(["", "", n, ct, src, cur_score, score, cur, prop, origin, status, "", "", d.get("note", ""), "", ""])
     out = os.path.join(wd, "%s_sheet.tsv" % a.product)
     with open(out, "w", encoding="utf-8", newline="") as fh:
         for r in rows:
