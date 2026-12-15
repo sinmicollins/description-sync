@@ -47,6 +47,59 @@ Everything is run by hand with the scripts and Google Sheets. An AI model (Claud
 | 8 | you: `git diff`, stage, commit, push, PR, deploy | | You |
 | 9 | `python sync.py verify --product p3bill` | After deploy: reads the raw live text in dv, qa and pr and compares to the repo. | script |
 
+## Run it step by step (what to run, what it does, what you should see)
+Run every command from this folder, one at a time, and read the output before the next one.
+Replace `p3bill` with your product name.
+
+### Before you start: `gcloud auth login`
+- **What it does:** logs you in so `bq` can read BigQuery.
+- **You should see:** a browser sign-in, then "You are now logged in".
+- **If it goes wrong:** later steps say "Reauthentication failed". Run it again.
+
+### Step 0: `python sync.py init --product <name>` (new product only)
+- **What it does:** asks for the pipeline label (for example `billing-p3bill`) and the tables, then writes `products/<name>.json`. Skip it if that file exists.
+- **You should see:** the label prompt, then a table prompt (one `dataset.table` per line, finish with an empty line), then "Wrote products/<name>.json with N tables, label ...".
+- **If it goes wrong:** "WARNING: no schema.json in the repo for: ..." means a table name is wrong or missing from the repo. Fix the name in the json.
+
+### Step 1: `python sync.py extract --product <name>`
+- **What it does:** reads dv, qa and pr in BigQuery, the repo `schema.json` files and every Collibra, AI, BigQuery and Knowledge Catalog description with its score.
+- **You should see (about a minute):** "Wrote work\<name>\extract.json" and "tables N, with source rows: ...". Any "PROBLEM:" lines list tables whose live columns differ from the repo.
+- **If it goes wrong:** "Reauthentication failed" means log in again. A missing table means a wrong name in the config.
+
+### Step 2: `python sync.py flag --product <name>`
+- **What it does:** marks descriptions that are blank, placeholder text, too short, cut off or wrong for an abbreviation, and notes when a stronger source exists.
+- **You should see:** "Wrote work\<name>\flags.json" and "X of Y descriptions flagged". Hundreds flagged is normal for a new product.
+
+### Step 2b: `python sync.py sources --product <name>`
+- **What it does:** finds the staging tables that feed each table (via the DAG and work views) for the "This table is sourced from ..." sentence.
+- **You should see:** one line per table with its number of sources, then "Wrote work\<name>\sources.json". A table that could not be traced shows UNRESOLVED; write its source sentence by hand in the sheet.
+
+### Step 3 (optional): `work\<name>\decisions.json`
+- **What it does:** lets you override a choice before the sheet is built. Nothing is required.
+
+### Step 4: `python sync.py sheet --product <name>`
+- **What it does:** builds the sheet file in the BILLE layout: each table row, label row and column row, the current text, the proposed text, the source and score, and a note.
+- **You should see:** "Wrote work\<name>\<name>_sheet.tsv (N rows incl header)".
+- **Then you:** open the file in Notepad, select all, copy, paste into A1 of a new tab, and format it (see Sheet formatting). Write the "needs a new description" rows (see Writing new descriptions), highlight what we formed yellow, then send to TDS.
+
+### Step 5: TDS review
+- **What it does:** TDS answers in the TDS response and Comments columns. You fix the sheet, then download the tab as TSV (File, Download, Tab-separated values).
+
+### Step 6: `python sync.py apply --product <name> --input final.tsv --dry-run`, then the same without `--dry-run`
+- **What it does:** creates the branch from master, edits `schema.json` and appends one block per table to `migration.sh`. `--dry-run` shows what would change and touches nothing.
+- **You should see:** one line per table ("label ..., table description ..., N column descriptions") and "Nothing was staged or committed. Next: python sync.py check ...". If a description breaks the rules you get "NOT APPLIED. Fix these in the sheet and export again:" with a list. Fix the sheet and export again.
+
+### Step 7: `python sync.py check --product <name>`
+- **What it does:** decodes every migration block the way BigQuery would, and compares it to `schema.json`. It also checks the text rules, the label, line endings and shell syntax.
+- **You should see:** "check finished, no problems". Any MISMATCH, BLANK, RULE, LABEL, MIXED or SYNTAX line is a real problem to fix before committing.
+
+### Step 8: you commit, push and deploy
+- **What it does:** nothing from the script. Review `git diff`, commit, push, open the PR, and deploy the same way as BILLE.
+
+### Step 9: `python sync.py verify --product <name>`
+- **What it does:** after deploy, reads the raw live text in dv, qa and pr and compares it to the repo.
+- **You should see:** "verify finished, live matches the repo in dv, qa and pr". Differences mean it is not deployed yet or something did not run. The console and Sheets show line breaks as spaces, but this check reads the real text.
+
 ### Sheet formatting (step 4)
 Same as the BILLE tab: header dark blue and bold, table rows light blue, wrap text, freeze the
 header, filter on. **Yellow** any cell we formed or added context to (new or rewritten
