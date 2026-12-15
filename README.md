@@ -17,7 +17,7 @@ pushed by the tool: you review `git diff`, then stage, commit and push yourself.
    Every command prints what it did and what to do next. `python sync.py --help` and
    `python sync.py <step> --help` list the options.
 4. `extract` takes about a minute (it reads dv, qa and pr). The other steps are quick.
-5. Results are written to `work\<team>\<product>\` (`<product>_extract.json`, flags.json, sources.json, `<product>_sheet.tsv`).
+5. Results are written to `work\<team>\<product>\` (`<product>_extract.json`, flags.json, sources.json, `<product>_sheet.tsv`, `<product>_format.gs`).
    Nothing in the repo changes until step 6 (`apply`).
 
 To start a new product, copy `templates/product_template.json` to `products/c360/<name>.json`, fill it in, and run `python sync.py validate --product <name>` (see Step 0).
@@ -36,7 +36,7 @@ Everything is run by hand with the scripts and Google Sheets. An AI model (Claud
 | 2 | `python sync.py flag --product p3bill` | Flags blank, placeholder ("X column from source Y", "Unable to generate"), very short, cut-off and abbreviation-mismatch descriptions, and notes a stronger source description. Writes `work/c360/p3bill/flags.json`. | script |
 | 2b | `python sync.py sources --product p3bill` | Finds what feeds each table for the "This table is sourced from ..." sentence: the DAG that loads it names a work view, and the work view descriptions in the repo (`schemas/project_work`) are followed down to the `staging_*` tables. Writes `work/c360/p3bill/sources.json`; the sheet step adds the sentence from it. Tables it cannot trace are listed as UNRESOLVED. | script |
 | 3 | optional: your own overrides | Nothing is required here. `sheet` (step 4) already picks the best source (score 70 or more) for every flagged column and leaves the rest as "needs a new description". If you want to override a choice before the sheet is built, save it in `work/c360/p3bill/decisions.json` as `{"dataset.table.column": {"text": "...", "source": "collibra", "score": 100, "note": "..."}}`; the table description key is `dataset.table.(table)`. You can also just fix the row in the sheet. | You |
-| 4 | `python sync.py sheet --product p3bill` | Writes `work/c360/p3bill/p3bill_sheet.tsv` in the BILLE tab layout. Open in Notepad, copy, paste into A1 of a new tab. Then format it (below) and send to TDS. | script, then you |
+| 4 | `python sync.py sheet --product p3bill` | Writes `work/c360/p3bill/p3bill_sheet.tsv` in the BILLE tab layout, and `p3bill_format.gs`, a small script that sets the colours, dropdowns, filter and widths. Paste the TSV into A1 of a new tab, then run the script (below) and send to TDS. | script, then you |
 | 5 | TDS review | They answer in the TDS response / Comments columns. Fix the sheet. Download the tab as TSV. | TDS |
 | 6 | `python sync.py apply --product p3bill --input final.tsv` | Creates branch `feat-p3bill-metadata-descriptions` (from master; `--new-branch` from another branch), updates `schema.json` and appends one block per table to `migration.sh`. Use `--dry-run` first. Refuses text that breaks the rules below. | script |
 | 7 | `python sync.py check --product p3bill` | Decodes every migration block as BigQuery would see it and compares it to `schema.json`; checks the rules, label, line endings and `bash -n`. Must say "no problems". | script |
@@ -84,9 +84,12 @@ Replace `p3bill` with your product name.
 - **What it does:** lets you override a choice before the sheet is built. Nothing is required.
 
 ### Step 4: `python sync.py sheet --product <name>`
-- **What it does:** builds the sheet file in the BILLE layout: each table row, label row and column row, the current text, the proposed text, the source and score, and a note.
-- **You should see:** "Wrote work\c360\<name>\<name>_sheet.tsv (N rows incl header)".
-- **Then you:** open the file in Notepad, select all, copy, paste into A1 of a new tab, and format it (see Sheet formatting). Write the "needs a new description" rows (see Writing new descriptions), check the Status column (yellow rows are for TDS), then send to TDS.
+- **What it does:** builds the sheet file in the BILLE layout (table row, label row and column rows with the current text, proposed text, source, score, origin and status) and `<name>_format.gs`, which formats the tab.
+- **You should see:** "Wrote work\c360\<name>\<name>_sheet.tsv (N rows incl header)", "Wrote ...<name>_format.gs", then the next steps.
+- **Then you:**
+  1. Make a new empty tab, click cell **A1**, and paste the TSV (open it in Notepad, select all, copy). Paste at A1: pasting anywhere else shifts every column.
+  2. In the sheet open Extensions, Apps Script, paste the whole `<name>_format.gs` file, save, choose `formatSheet` and click Run. The first run asks you to allow it. It checks row 1 matches the header and stops with a message if not.
+  3. Write the "needs a new description" rows (see Writing new descriptions), then send to TDS.
 
 ### Step 5: TDS review
 - **What it does:** TDS answers in the TDS response and Comments columns. You fix the sheet, then download the tab as TSV (File, Download, Tab-separated values).
@@ -107,7 +110,7 @@ Replace `p3bill` with your product name.
 - **You should see:** "verify finished, live matches the repo in dv, qa and pr". Differences mean it is not deployed yet or something did not run. The console and Sheets show line breaks as spaces, but this check reads the real text.
 
 ### Sheet formatting (step 4)
-Header dark blue and bold, table rows light blue, wrap text, freeze the header, filter on. Two columns
+The script gives the header dark blue and bold, table rows light blue, and wraps text, freezes the header and turns the filter on. Two columns
 decide the colours and what TDS sees:
 
 | Column | Values | What it is for |
@@ -116,10 +119,9 @@ decide the colours and what TDS sees:
 | **Status** (K) | `TDS to confirm`, `Confirmed` | Dropdown. The script sets `TDS to confirm` for everything that was formed or written (AI generated text, text written by the team, the table "sourced from" sentence) and leaves rows copied from Collibra or BigQuery blank. When TDS agrees, change it to `Confirmed`. |
 
 Colours follow Status: **yellow** = `TDS to confirm`, **green** = `Confirmed`, no colour = no review needed.
-Set them up on the new tab with these conditional-format custom formulas, applied to columns C to K
-(`=$K2="TDS to confirm"` yellow, `=$K2="Confirmed"` green), and a dropdown (data validation, list) on
-K2:K1000 with the two Status values and on J2:J1000 with the origin values above. The Note column is
-free text only (for example why a description was rewritten); do not use it for status.
+The `.gs` script made by `sheet` sets all of this (header, wrap, freeze, filter, widths, the two colours,
+the table and label row colours and both dropdowns), so there is nothing to set up by hand. The Note
+column is free text only (for example why a description was rewritten); do not use it for status.
 
 ### Writing new descriptions (rows marked "needs a new description")
 These columns (and tables) have no usable description in BigQuery, Collibra, the AI table or Knowledge
