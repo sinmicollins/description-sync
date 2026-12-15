@@ -20,7 +20,7 @@ pushed by the tool: you review `git diff`, then stage, commit and push yourself.
 5. Results are written to `work\<product>\` (extract.json, flags.json, sources.json, `<product>_sheet.tsv`).
    Nothing in the repo changes until step 6 (`apply`).
 
-To start a new product, run `python sync.py init --product <name>`; it asks for the pipeline label and the path to your product file (see Step 0).
+To start a new product, copy `templates/product_template.json` to `products/<name>.json`, fill it in, and run `python sync.py validate --product <name>` (see Step 0).
 
 ## Needs
 Python 3.9+, `git`, the `bq` CLI (`gcloud auth login` first), the repo cloned next to this folder
@@ -31,7 +31,7 @@ Everything is run by hand with the scripts and Google Sheets. An AI model (Claud
 
 | # | Command | What it does | Who decides |
 |---|---|---|---|
-| 0 | `python sync.py init --product p3bill` | Asks for the **pipeline label** (e.g. `billing-p3bill`) and reads the tables from the product file you created by hand, a copy of `templates/product_template.json` (see Step 0). Writes `products/p3bill.json`. | You |
+| 0 | create `products/p3bill.json` by hand, then `python sync.py validate --product p3bill` | Copy `templates/product_template.json`, fill in the label, tables and branch (`products/p3bill.json` is a filled-in example). `validate` only checks the file and writes nothing. | You |
 | 1 | `python sync.py extract --product p3bill` | Reads dv, qa and pr from BigQuery (description, labels, columns), the repo `schema.json`, and every Collibra / AI / BigQuery / Knowledge Catalog description with its score. Prints tables whose live columns differ from the repo. Writes `work/p3bill/extract.json`. | script |
 | 2 | `python sync.py flag --product p3bill` | Flags blank, placeholder ("X column from source Y", "Unable to generate"), very short, cut-off and abbreviation-mismatch descriptions, and notes a stronger source description. Writes `work/p3bill/flags.json`. | script |
 | 2b | `python sync.py sources --product p3bill` | Finds what feeds each table for the "This table is sourced from ..." sentence: the DAG that loads it names a work view, and the work view descriptions in the repo (`schemas/project_work`) are followed down to the `staging_*` tables. Writes `work/p3bill/sources.json`; the sheet step adds the sentence from it. Tables it cannot trace are listed as UNRESOLVED. | script |
@@ -52,15 +52,16 @@ Replace `p3bill` with your product name.
 - **You should see:** a browser sign-in, then "You are now logged in".
 - **If it goes wrong:** later steps say "Reauthentication failed". Run it again.
 
-### Step 0: `python sync.py init --product <name>` (new product only)
-- **First, create your product file by hand.** Copy `templates\product_template.json` (it has the same layout as `products\p3bill.json`, which is a filled-in example) to somewhere handy, for example `work\<name>_product.json`, and fill it in:
+### Step 0: create `products/<name>.json` by hand, then `python sync.py validate --product <name>`
+- **Create the file (new product only; p3bill already has one).** Copy `templates\product_template.json` to `products\<name>.json` (for example `products\kb.json`). `products\p3bill.json` is a filled-in example. Fill in:
+  - `product`: the short name, the same as in `--product` (for example `kb`).
   - `pipeline_label`: for example `billing-kb`.
   - `tables`: every table as `dataset.table`. A product can span several datasets, so write the dataset on each line.
   - `branch`: for example `feat-kb-metadata-descriptions`.
   - Leave the other settings alone unless something moved (`repo_path` is where the repo is, relative to this folder).
-- **What the command does:** asks for the path to that file, checks the table names and writes `products/<name>.json`, which every later step reads. Skip it for a product that already has a file in `products/` (p3bill does). You can also pass the path: `--tables-file path`. If the file has no label it asks for one.
-- **You should see:** the path prompt, then "Wrote products/<name>.json with N tables, label ...".
-- **If it goes wrong:** "File not found" means a wrong path. "Each table must be written dataset.table" means a name without a dataset. "WARNING: no schema.json in the repo for: ..." means a table name or dataset is wrong, or the repo is not where `repo_path` says. Fix the file and run `init` again. Running it again overwrites `products/<name>.json`.
+- **What `validate` does:** only checks the file. It writes nothing. It makes sure no placeholders (`<...>`) are left, the product name and label look right, each table is `dataset.table` with no repeats, the repo is where `repo_path` says and every table has a `schema.json` in it.
+- **You should see:** "OK: ... has N tables, label ..., branch ...", with the next command.
+- **If it goes wrong:** each problem is printed as "PROBLEM: ...", for example a placeholder left in, a table without a dataset, or "no schema.json in the repo for ..." (wrong table name or dataset). Fix the file and run `validate` again.
 
 ### Step 1: `python sync.py extract --product <name>`
 - **What it does:** reads dv, qa and pr in BigQuery, the repo `schema.json` files and every Collibra, AI, BigQuery and Knowledge Catalog description with its score.

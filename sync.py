@@ -7,7 +7,7 @@ It never commits or pushes.
 
 Usage (needs Python 3.9+, the bq CLI logged in, and git):
 
-    python sync.py init    --product p3bill
+    python sync.py validate --product p3bill
     python sync.py extract --product p3bill
     python sync.py flag    --product p3bill
     python sync.py sources --product p3bill
@@ -58,7 +58,7 @@ def work_dir(product):
 def load_cfg(product):
     p = cfg_path(product)
     if not os.path.exists(p):
-        sys.exit("No config %s. Run: python sync.py init --product %s" % (p, product))
+        sys.exit("No config %s. Copy templates/product_template.json to it and fill it in." % p)
     cfg = json.load(open(p, encoding="utf-8"))
     cfg.setdefault("repo_path", os.path.join("..", "cio-datahub-dsc-etl"))
     cfg["repo_path"] = os.path.abspath(os.path.join(HERE, cfg["repo_path"]))  # relative paths are from this folder
@@ -149,71 +149,55 @@ def sourced_layout(text):
     return (head + NL + NL + m.group(1).strip()) if head else m.group(1).strip()
 
 
-# ----------------------------------------------------------------------------- init
-def read_tables_file(path):
-    """Returns (tables, settings). The file is shaped like products/p3bill.json (copy
-    templates/product_template.json): "pipeline_label", "tables" and any other setting.
-    A plain JSON list or a text file (one dataset.table per line) is also accepted, with no settings."""
-    if not os.path.isfile(path):
-        sys.exit("File not found: %s" % path)
-    text = open(path, encoding="utf-8-sig").read()
-    settings = {}
-    if path.lower().endswith(".json"):
-        try:
-            data = json.loads(text)
-        except ValueError as e:
-            sys.exit("%s is not valid JSON: %s" % (path, e))
-        if isinstance(data, dict):
-            settings = {k: v for k, v in data.items() if k not in ("tables", "product")}
-            data = data.get("tables")
-        if isinstance(data, dict):
-            tables = ["%s.%s" % (ds, t) for ds, ts in data.items() for t in ts]
-        elif isinstance(data, list):
-            tables = [str(t) for t in data]
-        else:
-            sys.exit('%s needs a "tables" list of dataset.table' % path)
-    else:
-        tables = [ln.strip() for ln in text.splitlines() if ln.strip() and not ln.strip().startswith("#")]
-    tables = [t.strip() for t in tables]
-    bad = [t for t in tables if t.count(".") != 1 or not all(t.split("."))]
+# ----------------------------------------------------------------------------- validate
+REQUIRED_KEYS = ("product", "pipeline_label", "repo_path", "repo_schemas_root", "tables", "branch",
+                 "descriptions_project", "ent_project", "abbr_table", "abbr_column", "abbr_word_column")
+
+
+def cmd_validate(a):
+    """Checks products/<product>.json (which you create by hand from templates/product_template.json).
+    Writes nothing."""
+    p = cfg_path(a.product)
+    if not os.path.exists(p):
+        sys.exit("No file %s. Copy templates/product_template.json to it and fill it in." % p)
+    try:
+        cfg = json.load(open(p, encoding="utf-8-sig"))
+    except ValueError as e:
+        sys.exit("%s is not valid JSON: %s" % (p, e))
+    problems = []
+    for k in REQUIRED_KEYS:
+        v = cfg.get(k)
+        if v in (None, "", []):
+            problems.append("missing value for \"%s\"" % k)
+        elif "<" in json.dumps(v):
+            problems.append("\"%s\" still has a placeholder (<...>): fill it in" % k)
+    if cfg.get("product") and cfg["product"] != a.product:
+        problems.append("\"product\" is %r but you ran --product %s" % (cfg["product"], a.product))
+    if not str(cfg.get("pipeline_label", "")).startswith("billing-"):
+        problems.append("\"pipeline_label\" should look like billing-<name>")
+    tables = cfg.get("tables") or []
+    if not isinstance(tables, list):
+        problems.append("\"tables\" must be a list of dataset.table")
+        tables = []
+    bad = [t for t in tables if not isinstance(t, str) or t.count(".") != 1 or not all(t.split("."))]
     if bad:
-        sys.exit("Each table must be written dataset.table. Fix: %s" % ", ".join(bad))
-    if not tables:
-        sys.exit("No tables found in %s" % path)
-    return tables, settings
-
-
-def cmd_init(a):
-    product = a.product
-    path = a.tables_file or input("Path to your product file (a copy of templates/product_template.json, filled in): ").strip().strip('"')
-    tables, given = read_tables_file(path)
-    given_label = given.get("pipeline_label") or ""
-    if "<" in given_label:
-        given_label = ""
-    label = a.label or given_label or input("Pipeline label for %s [billing-%s]: " % (product, product)).strip() or "billing-" + product
-    cfg = {
-        "product": product,
-        "pipeline_label": label,
-        "repo_path": os.path.join("..", "cio-datahub-dsc-etl"),
-        "repo_schemas_root": "schemas/project_enterprise",
-        "tables": sorted(set(tables)),
-        "branch": "feat-%s-metadata-descriptions" % product,
-        "descriptions_project": "cio-datahub-ui-np-4f52b9",
-        "ent_project": ENVS["pr"],
-        "abbr_table": "cio-datahub-work-pr-0be526.datahub_operations.bq_abbr_list",
-        "abbr_column": "abbr_val",
-        "abbr_word_column": "kywrd_desc",
-    }
-    for k, v in given.items():
-        if k in cfg and k not in ("tables", "product") and v not in ("", None) and not str(v).startswith("<"):
-            cfg[k] = v
-    os.makedirs(os.path.join(HERE, "products"), exist_ok=True)
-    json.dump(cfg, open(cfg_path(product), "w", encoding="utf-8"), indent=2)
-    print("Wrote", cfg_path(product), "with", len(cfg["tables"]), "tables, label", label)
-    chk = dict(cfg, repo_path=os.path.abspath(os.path.join(HERE, cfg["repo_path"])))
-    missing = [t for t in cfg["tables"] if not os.path.exists(schema_path(chk, *t.split(".")))]
-    if missing:
-        print("WARNING: no schema.json in the repo for:", ", ".join(missing))
+        problems.append("each table must be written dataset.table, fix: %s" % ", ".join(map(str, bad)))
+    dup = sorted({t for t in tables if tables.count(t) > 1})
+    if dup:
+        problems.append("listed twice: %s" % ", ".join(dup))
+    repo = os.path.abspath(os.path.join(HERE, cfg.get("repo_path") or ""))
+    if not os.path.isdir(os.path.join(repo, ".git")):
+        problems.append("repo_path %s is not a git repo" % repo)
+    else:
+        for t in tables:
+            if t not in bad and not os.path.exists(schema_path(dict(cfg, repo_path=repo), *t.split("."))):
+                problems.append("no schema.json in the repo for %s (wrong name or dataset?)" % t)
+    for pr in problems:
+        print("PROBLEM:", pr)
+    if problems:
+        sys.exit("%d problem(s) in %s. Fix them and run validate again." % (len(problems), p))
+    print("OK: %s has %d tables, label %s, branch %s. Next: python sync.py extract --product %s" % (
+        p, len(tables), cfg["pipeline_label"], cfg["branch"], a.product))
 
 
 # ----------------------------------------------------------------------------- extract
@@ -795,14 +779,11 @@ def cmd_verify(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name, fn in (("init", cmd_init), ("extract", cmd_extract), ("flag", cmd_flag), ("sheet", cmd_sheet),
+    for name, fn in (("validate", cmd_validate), ("extract", cmd_extract), ("flag", cmd_flag), ("sheet", cmd_sheet),
                      ("apply", cmd_apply), ("check", cmd_check), ("verify", cmd_verify), ("sources", cmd_sources)):
         p = sub.add_parser(name)
         p.add_argument("--product", required=True, help="short name, e.g. p3bill")
         p.set_defaults(fn=fn)
-        if name == "init":
-            p.add_argument("--label", help="pipeline label, e.g. billing-p3bill (asked when omitted)")
-            p.add_argument("--tables-file", help="file listing the tables, .json or one dataset.table per line (asked when omitted)")
         if name == "apply":
             p.add_argument("--input", required=True, help="the reviewed sheet tab exported as TSV")
             p.add_argument("--dry-run", action="store_true")
