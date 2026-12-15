@@ -1,4 +1,5 @@
 {
+  "team": "c360",
   "product": "p3bill",
   "pipeline_label": "billing-p3bill",
   "repo_path": "../cio-datahub-dsc-etl",

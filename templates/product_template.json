@@ -1,4 +1,5 @@
 {
+  "team": "c360",
   "product": "<short name, for example kb>",
   "pipeline_label": "billing-<name>",
   "repo_path": "../cio-datahub-dsc-etl",

@@ -17,31 +17,34 @@ pushed by the tool: you review `git diff`, then stage, commit and push yourself.
    Every command prints what it did and what to do next. `python sync.py --help` and
    `python sync.py <step> --help` list the options.
 4. `extract` takes about a minute (it reads dv, qa and pr). The other steps are quick.
-5. Results are written to `work\<product>\` (extract.json, flags.json, sources.json, `<product>_sheet.tsv`).
+5. Results are written to `work\<team>\<product>\` (`<product>_extract.json`, flags.json, sources.json, `<product>_sheet.tsv`).
    Nothing in the repo changes until step 6 (`apply`).
 
-To start a new product, copy `templates/product_template.json` to `products/<name>.json`, fill it in, and run `python sync.py validate --product <name>` (see Step 0).
+To start a new product, copy `templates/product_template.json` to `products/c360/<name>.json`, fill it in, and run `python sync.py validate --product <name>` (see Step 0).
 
 ## Needs
 Python 3.9+, `git`, the `bq` CLI (`gcloud auth login` first), the repo cloned next to this folder
-(`..\cio-datahub-dsc-etl`; change `repo_path` in `products/<product>.json` if it is elsewhere).
+(`..\cio-datahub-dsc-etl`; change `repo_path` in `products/<team>/<product>.json` if it is elsewhere).
 Everything is run by hand with the scripts and Google Sheets. An AI model (Claude, Gemini or similar) is optional and only used for rows that have no description anywhere (see below).
 
 ## Steps (run from this folder)
 
 | # | Command | What it does | Who decides |
 |---|---|---|---|
-| 0 | create `products/p3bill.json` by hand, then `python sync.py validate --product p3bill` | Copy `templates/product_template.json`, fill in the label, tables and branch (`products/p3bill.json` is a filled-in example). `validate` only checks the file and writes nothing. | You |
-| 1 | `python sync.py extract --product p3bill` | Reads dv, qa and pr from BigQuery (description, labels, columns), the repo `schema.json`, and every Collibra / AI / BigQuery / Knowledge Catalog description with its score. Prints tables whose live columns differ from the repo. Writes `work/p3bill/extract.json`. | script |
-| 2 | `python sync.py flag --product p3bill` | Flags blank, placeholder ("X column from source Y", "Unable to generate"), very short, cut-off and abbreviation-mismatch descriptions, and notes a stronger source description. Writes `work/p3bill/flags.json`. | script |
-| 2b | `python sync.py sources --product p3bill` | Finds what feeds each table for the "This table is sourced from ..." sentence: the DAG that loads it names a work view, and the work view descriptions in the repo (`schemas/project_work`) are followed down to the `staging_*` tables. Writes `work/p3bill/sources.json`; the sheet step adds the sentence from it. Tables it cannot trace are listed as UNRESOLVED. | script |
-| 3 | optional: your own overrides | Nothing is required here. `sheet` (step 4) already picks the best source (score 70 or more) for every flagged column and leaves the rest as "needs a new description". If you want to override a choice before the sheet is built, save it in `work/p3bill/decisions.json` as `{"dataset.table.column": {"text": "...", "source": "collibra", "score": 100, "note": "..."}}`; the table description key is `dataset.table.(table)`. You can also just fix the row in the sheet. | You |
-| 4 | `python sync.py sheet --product p3bill` | Writes `work/p3bill/p3bill_sheet.tsv` in the BILLE tab layout. Open in Notepad, copy, paste into A1 of a new tab. Then format it (below) and send to TDS. | script, then you |
+| 0 | create `products/c360/p3bill.json` by hand, then `python sync.py validate --product p3bill` | Copy `templates/product_template.json`, fill in the label, tables and branch (`products/c360/p3bill.json` is a filled-in example). `validate` only checks the file and writes nothing. | You |
+| 1 | `python sync.py extract --product p3bill` | Reads dv, qa and pr from BigQuery (description, labels, columns), the repo `schema.json`, and every Collibra / AI / BigQuery / Knowledge Catalog description with its score. Prints tables whose live columns differ from the repo. Writes `work/c360/p3bill/p3bill_extract.json`. | script |
+| 2 | `python sync.py flag --product p3bill` | Flags blank, placeholder ("X column from source Y", "Unable to generate"), very short, cut-off and abbreviation-mismatch descriptions, and notes a stronger source description. Writes `work/c360/p3bill/flags.json`. | script |
+| 2b | `python sync.py sources --product p3bill` | Finds what feeds each table for the "This table is sourced from ..." sentence: the DAG that loads it names a work view, and the work view descriptions in the repo (`schemas/project_work`) are followed down to the `staging_*` tables. Writes `work/c360/p3bill/sources.json`; the sheet step adds the sentence from it. Tables it cannot trace are listed as UNRESOLVED. | script |
+| 3 | optional: your own overrides | Nothing is required here. `sheet` (step 4) already picks the best source (score 70 or more) for every flagged column and leaves the rest as "needs a new description". If you want to override a choice before the sheet is built, save it in `work/c360/p3bill/decisions.json` as `{"dataset.table.column": {"text": "...", "source": "collibra", "score": 100, "note": "..."}}`; the table description key is `dataset.table.(table)`. You can also just fix the row in the sheet. | You |
+| 4 | `python sync.py sheet --product p3bill` | Writes `work/c360/p3bill/p3bill_sheet.tsv` in the BILLE tab layout. Open in Notepad, copy, paste into A1 of a new tab. Then format it (below) and send to TDS. | script, then you |
 | 5 | TDS review | They answer in the TDS response / Comments columns. Fix the sheet. Download the tab as TSV. | TDS |
 | 6 | `python sync.py apply --product p3bill --input final.tsv` | Creates branch `feat-p3bill-metadata-descriptions` (from master; `--new-branch` from another branch), updates `schema.json` and appends one block per table to `migration.sh`. Use `--dry-run` first. Refuses text that breaks the rules below. | script |
 | 7 | `python sync.py check --product p3bill` | Decodes every migration block as BigQuery would see it and compares it to `schema.json`; checks the rules, label, line endings and `bash -n`. Must say "no problems". | script |
 | 8 | you: `git diff`, stage, commit, push, PR, deploy | | You |
 | 9 | `python sync.py verify --product p3bill` | After deploy: reads the raw live text in dv, qa and pr and compares to the repo. | script |
+
+### Folders by team
+Everything is grouped by team, then by data product: `products\<team>\<product>.json` and `work\<team>\<product>\`. Only the c360 team is set up (`products\c360\`, `work\c360\`). The team defaults to `c360`; for another team (for example b360) create `products\b360\` and add `--team b360` to every command. The file also holds `"team"`, which `validate` checks against the folder.
 
 ## Run it step by step (what to run, what it does, what you should see)
 Run every command from this folder, one at a time, and read the output before the next one.
@@ -52,8 +55,9 @@ Replace `p3bill` with your product name.
 - **You should see:** a browser sign-in, then "You are now logged in".
 - **If it goes wrong:** later steps say "Reauthentication failed". Run it again.
 
-### Step 0: create `products/<name>.json` by hand, then `python sync.py validate --product <name>`
-- **Create the file (new product only).** Copy `templates\product_template.json` to `products\<name>.json` (for example `products\kb.json`). `products\p3bill.json` is a filled-in example. Fill in:
+### Step 0: create `products/c360/<name>.json` by hand, then `python sync.py validate --product <name>`
+- **Create the file (new product only).** Copy `templates\product_template.json` to `products\c360\<name>.json` (for example `products\c360\kb.json`). `products\c360\p3bill.json` is a filled-in example. Fill in:
+  - `team`: the team folder it lives in (`c360`).
   - `product`: the short name, the same as in `--product` (for example `kb`).
   - `pipeline_label`: for example `billing-kb`.
   - `tables`: every table as `dataset.table`. A product can span several datasets, so write the dataset on each line.
@@ -65,23 +69,23 @@ Replace `p3bill` with your product name.
 
 ### Step 1: `python sync.py extract --product <name>`
 - **What it does:** reads dv, qa and pr in BigQuery, the repo `schema.json` files and every Collibra, AI, BigQuery and Knowledge Catalog description with its score.
-- **You should see (about a minute):** "Wrote work\<name>\extract.json" and "tables N, with source rows: ...". Any "PROBLEM:" lines list tables whose live columns differ from the repo.
+- **You should see (about a minute):** "Wrote work\c360\<name>\<name>_extract.json" and "tables N, with source rows: ...". Any "PROBLEM:" lines list tables whose live columns differ from the repo.
 - **If it goes wrong:** "Reauthentication failed" means log in again. A missing table means a wrong name in the config.
 
 ### Step 2: `python sync.py flag --product <name>`
 - **What it does:** marks descriptions that are blank, placeholder text, too short, cut off or wrong for an abbreviation, and notes when a stronger source exists.
-- **You should see:** "Wrote work\<name>\flags.json" and "X of Y descriptions flagged". Hundreds flagged is normal for a new product.
+- **You should see:** "Wrote work\c360\<name>\flags.json" and "X of Y descriptions flagged". Hundreds flagged is normal for a new product.
 
 ### Step 2b: `python sync.py sources --product <name>`
 - **What it does:** finds the staging tables that feed each table (via the DAG and work views) for the "This table is sourced from ..." sentence.
-- **You should see:** one line per table with its number of sources, then "Wrote work\<name>\sources.json". A table that could not be traced shows UNRESOLVED; write its source sentence by hand in the sheet.
+- **You should see:** one line per table with its number of sources, then "Wrote work\c360\<name>\sources.json". A table that could not be traced shows UNRESOLVED; write its source sentence by hand in the sheet.
 
-### Step 3 (optional): `work\<name>\decisions.json`
+### Step 3 (optional): `work\c360\<name>\decisions.json`
 - **What it does:** lets you override a choice before the sheet is built. Nothing is required.
 
 ### Step 4: `python sync.py sheet --product <name>`
 - **What it does:** builds the sheet file in the BILLE layout: each table row, label row and column row, the current text, the proposed text, the source and score, and a note.
-- **You should see:** "Wrote work\<name>\<name>_sheet.tsv (N rows incl header)".
+- **You should see:** "Wrote work\c360\<name>\<name>_sheet.tsv (N rows incl header)".
 - **Then you:** open the file in Notepad, select all, copy, paste into A1 of a new tab, and format it (see Sheet formatting). Write the "needs a new description" rows (see Writing new descriptions), highlight what we formed yellow, then send to TDS.
 
 ### Step 5: TDS review
@@ -116,7 +120,7 @@ you are not allowed to share with that tool. Whoever drafts it, give it this con
 name alone is not enough:
 1. The table: its name, dataset, current description and the pipeline label.
 2. The sibling columns of the same table with their descriptions (shows what the table is about).
-3. The "is sourced from" tables (`work/<product>/sources.json`) and the DAG or work view that loads it.
+3. The "is sourced from" tables (`work/c360/<product>/sources.json`) and the DAG or work view that loads it.
 4. The abbreviation list (`bq_abbr_list`). It has wrong entries (for example `rm`, `pi`, `sec`, `mb`), so
    treat it as a hint and check against the table's other columns.
 5. Descriptions of the same column name in sibling tables of the product, if any.

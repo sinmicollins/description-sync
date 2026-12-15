@@ -45,12 +45,15 @@ TOKEN_STOP = {"id", "cd", "nm", "ts", "dt", "num", "txt"}  # too generic to judg
 
 
 # ----------------------------------------------------------------------------- helpers
+TEAM = "c360"  # set from --team in main(); the folder under products/ and work/
+
+
 def cfg_path(product):
-    return os.path.join(HERE, "products", product + ".json")
+    return os.path.join(HERE, "products", TEAM, product + ".json")
 
 
 def work_dir(product):
-    p = os.path.join(HERE, "work", product)
+    p = os.path.join(HERE, "work", TEAM, product)
     os.makedirs(p, exist_ok=True)
     return p
 
@@ -150,7 +153,7 @@ def sourced_layout(text):
 
 
 # ----------------------------------------------------------------------------- validate
-REQUIRED_KEYS = ("product", "pipeline_label", "repo_path", "repo_schemas_root", "tables", "branch",
+REQUIRED_KEYS = ("team", "product", "pipeline_label", "repo_path", "repo_schemas_root", "tables", "branch",
                  "descriptions_project", "ent_project", "abbr_table", "abbr_column", "abbr_word_column")
 
 
@@ -171,6 +174,8 @@ def cmd_validate(a):
             problems.append("missing value for \"%s\"" % k)
         elif "<" in json.dumps(v):
             problems.append("\"%s\" still has a placeholder (<...>): fill it in" % k)
+    if cfg.get("team") and cfg["team"] != TEAM:
+        problems.append("\"team\" is %r but the file is in products/%s (use --team)" % (cfg["team"], TEAM))
     if cfg.get("product") and cfg["product"] != a.product:
         problems.append("\"product\" is %r but you ran --product %s" % (cfg["product"], a.product))
     if not str(cfg.get("pipeline_label", "")).startswith("billing-"):
@@ -256,8 +261,8 @@ def cmd_extract(a):
         key = r["dataset_name"] + "." + r["table_name"] + "." + r["column_name"]
         src["columns"].setdefault(key, []).append(
             {"source": r["description_source"], "score": _num(r.get("score")), "text": r["description"]})
-    json.dump({"tables": data, "sources": src}, open(os.path.join(wd, "extract.json"), "w", encoding="utf-8"), indent=1)
-    print("Wrote", os.path.join(wd, "extract.json"))
+    json.dump({"tables": data, "sources": src}, open(os.path.join(wd, "%s_extract.json" % a.product), "w", encoding="utf-8"), indent=1)
+    print("Wrote", os.path.join(wd, "%s_extract.json" % a.product))
     print("tables %d, with source rows: %d tables, %d columns" % (len(tabs), len(src["tables"]), len(src["columns"])))
     for pr_ in problems:
         print("PROBLEM:", pr_)
@@ -318,7 +323,7 @@ def best_candidate(cands):
 def cmd_flag(a):
     cfg = load_cfg(a.product)
     wd = work_dir(a.product)
-    ex = json.load(open(os.path.join(wd, "extract.json"), encoding="utf-8"))
+    ex = json.load(open(os.path.join(wd, "%s_extract.json" % a.product), encoding="utf-8"))
     abbr = load_abbr(cfg)
     flags = []
     for key, item in ex["tables"].items():
@@ -417,7 +422,7 @@ def sourced_sentence(kind, sources):
 def cmd_sheet(a):
     cfg = load_cfg(a.product)
     wd = work_dir(a.product)
-    ex = json.load(open(os.path.join(wd, "extract.json"), encoding="utf-8"))
+    ex = json.load(open(os.path.join(wd, "%s_extract.json" % a.product), encoding="utf-8"))
     flags = json.load(open(os.path.join(wd, "flags.json"), encoding="utf-8"))
     dec_p = os.path.join(wd, "decisions.json")
     decisions = json.load(open(dec_p, encoding="utf-8")) if os.path.exists(dec_p) else {}
@@ -783,6 +788,7 @@ def main():
                      ("apply", cmd_apply), ("check", cmd_check), ("verify", cmd_verify), ("sources", cmd_sources)):
         p = sub.add_parser(name)
         p.add_argument("--product", required=True, help="short name, e.g. p3bill")
+        p.add_argument("--team", default="c360", help="team folder under products/ and work/ (default c360)")
         p.set_defaults(fn=fn)
         if name == "apply":
             p.add_argument("--input", required=True, help="the reviewed sheet tab exported as TSV")
@@ -790,6 +796,8 @@ def main():
             p.add_argument("--force", action="store_true")
             p.add_argument("--new-branch", action="store_true", help="create the branch from the current one")
     a = ap.parse_args()
+    global TEAM
+    TEAM = a.team
     a.fn(a)
 
 
