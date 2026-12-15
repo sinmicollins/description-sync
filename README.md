@@ -53,7 +53,7 @@ Replace `p3bill` with your product name.
 - **If it goes wrong:** later steps say "Reauthentication failed". Run it again.
 
 ### Step 0: create `products/<name>.json` by hand, then `python sync.py validate --product <name>`
-- **Create the file (new product only; p3bill already has one).** Copy `templates\product_template.json` to `products\<name>.json` (for example `products\kb.json`). `products\p3bill.json` is a filled-in example. Fill in:
+- **Create the file (new product only).** Copy `templates\product_template.json` to `products\<name>.json` (for example `products\kb.json`). `products\p3bill.json` is a filled-in example. Fill in:
   - `product`: the short name, the same as in `--product` (for example `kb`).
   - `pipeline_label`: for example `billing-kb`.
   - `tables`: every table as `dataset.table`. A product can span several datasets, so write the dataset on each line.
