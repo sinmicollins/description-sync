@@ -1,0 +1,16 @@
+{
+  "product": "<short name, for example kb>",
+  "pipeline_label": "billing-<name>",
+  "repo_path": "../cio-datahub-dsc-etl",
+  "repo_schemas_root": "schemas/project_enterprise",
+  "tables": [
+    "<dataset>.<table>",
+    "<dataset>.<table>"
+  ],
+  "branch": "feat-<name>-metadata-descriptions",
+  "descriptions_project": "cio-datahub-ui-np-4f52b9",
+  "ent_project": "cio-datahub-enterprise-pr-183a",
+  "abbr_table": "cio-datahub-work-pr-0be526.datahub_operations.bq_abbr_list",
+  "abbr_column": "abbr_val",
+  "abbr_word_column": "kywrd_desc"
+}

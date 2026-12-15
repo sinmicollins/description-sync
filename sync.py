@@ -150,21 +150,47 @@ def sourced_layout(text):
 
 
 # ----------------------------------------------------------------------------- init
+def read_tables_file(path):
+    """Returns (tables, settings). The file is shaped like products/p3bill.json (copy
+    templates/product_template.json): "pipeline_label", "tables" and any other setting.
+    A plain JSON list or a text file (one dataset.table per line) is also accepted, with no settings."""
+    if not os.path.isfile(path):
+        sys.exit("File not found: %s" % path)
+    text = open(path, encoding="utf-8-sig").read()
+    settings = {}
+    if path.lower().endswith(".json"):
+        try:
+            data = json.loads(text)
+        except ValueError as e:
+            sys.exit("%s is not valid JSON: %s" % (path, e))
+        if isinstance(data, dict):
+            settings = {k: v for k, v in data.items() if k not in ("tables", "product")}
+            data = data.get("tables")
+        if isinstance(data, dict):
+            tables = ["%s.%s" % (ds, t) for ds, ts in data.items() for t in ts]
+        elif isinstance(data, list):
+            tables = [str(t) for t in data]
+        else:
+            sys.exit('%s needs a "tables" list of dataset.table' % path)
+    else:
+        tables = [ln.strip() for ln in text.splitlines() if ln.strip() and not ln.strip().startswith("#")]
+    tables = [t.strip() for t in tables]
+    bad = [t for t in tables if t.count(".") != 1 or not all(t.split("."))]
+    if bad:
+        sys.exit("Each table must be written dataset.table. Fix: %s" % ", ".join(bad))
+    if not tables:
+        sys.exit("No tables found in %s" % path)
+    return tables, settings
+
+
 def cmd_init(a):
     product = a.product
-    label = a.label or input("Pipeline label for %s [billing-%s]: " % (product, product)).strip() or "billing-" + product
-    tables = a.tables
-    if not tables:
-        print("Paste the tables, one per line as dataset.table (a bare name uses the default dataset).")
-        default_ds = input("Default dataset (e.g. ent_cust_bill): ").strip()
-        print("Finish with an empty line.")
-        tables = []
-        while True:
-            line = input().strip()
-            if not line:
-                break
-            tables.append(line)
-        tables = [t if "." in t else "%s.%s" % (default_ds, t) for t in tables]
+    path = a.tables_file or input("Path to your product file (a copy of templates/product_template.json, filled in): ").strip().strip('"')
+    tables, given = read_tables_file(path)
+    given_label = given.get("pipeline_label") or ""
+    if "<" in given_label:
+        given_label = ""
+    label = a.label or given_label or input("Pipeline label for %s [billing-%s]: " % (product, product)).strip() or "billing-" + product
     cfg = {
         "product": product,
         "pipeline_label": label,
@@ -178,10 +204,14 @@ def cmd_init(a):
         "abbr_column": "abbr_val",
         "abbr_word_column": "kywrd_desc",
     }
+    for k, v in given.items():
+        if k in cfg and k not in ("tables", "product") and v not in ("", None) and not str(v).startswith("<"):
+            cfg[k] = v
     os.makedirs(os.path.join(HERE, "products"), exist_ok=True)
     json.dump(cfg, open(cfg_path(product), "w", encoding="utf-8"), indent=2)
     print("Wrote", cfg_path(product), "with", len(cfg["tables"]), "tables, label", label)
-    missing = [t for t in cfg["tables"] if not os.path.exists(schema_path(cfg, *t.split(".")))]
+    chk = dict(cfg, repo_path=os.path.abspath(os.path.join(HERE, cfg["repo_path"])))
+    missing = [t for t in cfg["tables"] if not os.path.exists(schema_path(chk, *t.split(".")))]
     if missing:
         print("WARNING: no schema.json in the repo for:", ", ".join(missing))
 
@@ -772,7 +802,7 @@ def main():
         p.set_defaults(fn=fn)
         if name == "init":
             p.add_argument("--label", help="pipeline label, e.g. billing-p3bill (asked when omitted)")
-            p.add_argument("--tables", nargs="*", help="dataset.table ... (asked when omitted)")
+            p.add_argument("--tables-file", help="file listing the tables, .json or one dataset.table per line (asked when omitted)")
         if name == "apply":
             p.add_argument("--input", required=True, help="the reviewed sheet tab exported as TSV")
             p.add_argument("--dry-run", action="store_true")
